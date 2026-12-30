@@ -14,10 +14,10 @@
        ========================================================================= */
     :root {
       --bg: #0b1120;
-      --bg-header: rgba(11, 17, 32, 0.92);
+      --bg-header: rgba(11, 17, 32, 0.94);
       --card: #131c31;
       --card-2: #19243d;
-      --border: #23304d;
+      --border: #253352;
       --text: #f1f5f9;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
@@ -30,9 +30,8 @@
       --red: #f43f5e;
       --red-soft: rgba(244, 63, 94, 0.16);
       --purple: #a78bfa;
-      --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.34);
       --radius: 16px;
-      --radius-sm: 10px;
       --chart-grid: rgba(148, 163, 184, 0.14);
       --chart-total: #f8fafc;
       --band-fill: rgba(148, 163, 184, 0.16);
@@ -40,7 +39,7 @@
 
     [data-theme="light"] {
       --bg: #f1f5f9;
-      --bg-header: rgba(241, 245, 249, 0.92);
+      --bg-header: rgba(241, 245, 249, 0.94);
       --card: #ffffff;
       --card-2: #f8fafc;
       --border: #cbd5e1;
@@ -78,7 +77,7 @@
     button { cursor: pointer; background: none; border: none; }
 
     .container {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 12px 48px;
     }
@@ -98,7 +97,7 @@
       padding: 10px 12px;
     }
     .header-inner {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -111,12 +110,7 @@
         justify-content: space-between;
       }
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-icon {
       width: 38px;
       height: 38px;
@@ -160,12 +154,7 @@
     .badge-green { background: var(--green-soft); border-color: rgba(16, 185, 129, 0.35); color: var(--green); }
     .badge-red { background: var(--red-soft); border-color: rgba(244, 63, 94, 0.35); color: var(--red); }
 
-    .header-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .header-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .segmented {
       display: inline-flex;
       background: var(--card);
@@ -280,10 +269,7 @@
       border-radius: 6px;
       color: var(--text-muted);
     }
-    .fmt-switch button.active {
-      background: var(--amber);
-      color: #0b1120;
-    }
+    .fmt-switch button.active { background: var(--amber); color: #0b1120; }
     .dropdown-item {
       width: 100%;
       text-align: left;
@@ -300,7 +286,7 @@
     .dropdown-item span.ext { font-size: 10px; color: var(--text-dim); font-family: monospace; }
 
     /* =========================================================================
-       CARDS & GRIDS
+       CARDS & CONTROLS
        ========================================================================= */
     .card {
       background: var(--card);
@@ -311,17 +297,13 @@
     }
     .section-gap { margin-bottom: 14px; }
 
-    /* Live Controls Card */
-    .controls-grid {
+    .quick-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
     }
-    @media (min-width: 680px) {
-      .controls-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (min-width: 1024px) {
-      .controls-grid { grid-template-columns: repeat(4, 1fr); align-items: end; }
+    @media (min-width: 760px) {
+      .quick-grid { grid-template-columns: 1.1fr 1.2fr 0.9fr; align-items: center; }
     }
     .slider-head {
       display: flex;
@@ -332,6 +314,7 @@
     }
     .slider-head label { color: var(--text-muted); font-weight: 600; }
     .slider-val { font-weight: 800; }
+
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -345,15 +328,14 @@
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 18px;
-      height: 18px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: var(--amber);
       border: 2px solid #ffffff;
       cursor: pointer;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
-    input[type="range"].range-blue::-webkit-slider-thumb { background: var(--blue); }
     input[type="range"].range-green::-webkit-slider-thumb { background: var(--green); }
     input[type="range"].range-purple::-webkit-slider-thumb { background: var(--purple); }
 
@@ -361,10 +343,9 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      margin-bottom: 10px;
     }
     .wb-pill {
-      padding: 7px 4px;
+      padding: 8px 4px;
       border-radius: 10px;
       font-size: 11px;
       font-weight: 700;
@@ -379,7 +360,6 @@
       color: var(--green);
     }
 
-    /* Toggle Switch */
     .toggle-row {
       display: flex;
       align-items: center;
@@ -389,18 +369,17 @@
       font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
     }
-    .switch {
-      position: relative;
-      width: 42px;
-      height: 24px;
-      flex-shrink: 0;
-    }
+    .switch { position: relative; width: 42px; height: 24px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
     .switch-track {
       position: absolute;
       inset: 0;
-      background: var(--card-2);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 999px;
       transition: 0.2s;
@@ -416,13 +395,108 @@
       background: #ffffff;
       transition: 0.2s;
     }
-    .switch input:checked + .switch-track {
-      background: var(--amber);
-      border-color: var(--amber);
+    .switch input:checked + .switch-track { background: var(--amber); border-color: var(--amber); }
+    .switch input:checked + .switch-track::after { transform: translateX(18px); }
+
+    /* =========================================================================
+       COLLAPSIBLE BATTERY LIMITS CARD
+       ========================================================================= */
+    .limits-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
     }
-    .switch input:checked + .switch-track::after {
-      transform: translateX(18px);
+    .limits-title { font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+    .limits-summary { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .limits-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.2s;
     }
+    .limits-card.open .limits-chevron { transform: rotate(180deg); }
+    .limits-body {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .limits-card.open .limits-body { display: block; }
+    .limits-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 760px) {
+      .limits-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .bat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .bat-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .bat-box-title { font-size: 13px; font-weight: 800; }
+    .stepper-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stepper-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+    }
+    .stepper-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+    .stepper-ctrl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s;
+    }
+    .step-btn:hover { border-color: var(--amber); color: var(--amber); }
+    .step-btn:active { transform: scale(0.93); }
+    .step-val { font-size: 15px; font-weight: 800; min-width: 44px; text-align: center; }
 
     /* =========================================================================
        7-DAY STRIP
@@ -446,51 +520,22 @@
       padding: 12px;
       transition: all 0.15s;
     }
-    @media (min-width: 900px) {
-      .day-card { flex: 1 1 0; min-width: 124px; }
-    }
+    @media (min-width: 900px) { .day-card { flex: 1 1 0; min-width: 124px; } }
     .day-card.active {
       background: var(--amber-soft);
       border-color: var(--amber);
       box-shadow: 0 4px 16px rgba(245, 158, 11, 0.15);
     }
-    .day-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 700;
-    }
+    .day-card-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; }
     .day-card.active .day-card-top span:first-child { color: var(--amber); }
-    .day-card-kwh {
-      margin-top: 8px;
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
+    .day-card-kwh { margin-top: 8px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
     .day-card-kwh small { font-size: 11px; font-weight: 600; color: var(--text-muted); }
-    .day-card-meta {
-      margin-top: 5px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-    .day-bar-bg {
-      margin-top: 8px;
-      height: 5px;
-      border-radius: 999px;
-      background: var(--card-2);
-      overflow: hidden;
-    }
-    .day-bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--amber);
-    }
+    .day-card-meta { margin-top: 5px; display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); }
+    .day-bar-bg { margin-top: 8px; height: 5px; border-radius: 999px; background: var(--card-2); overflow: hidden; }
+    .day-bar-fill { height: 100%; border-radius: 999px; background: var(--amber); }
 
     /* =========================================================================
-       KPI GRID
+       KPI GRID (5 Cards)
        ========================================================================= */
     .kpi-grid {
       display: grid;
@@ -498,7 +543,7 @@
       gap: 12px;
     }
     @media (min-width: 600px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1060px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 1060px) { .kpi-grid { grid-template-columns: repeat(5, 1fr); } }
 
     .kpi-head {
       display: flex;
@@ -506,56 +551,25 @@
       align-items: center;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--text-muted);
     }
-    .kpi-main {
-      margin-top: 8px;
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-    }
-    .kpi-value { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; }
-    .kpi-unit { font-size: 13px; font-weight: 600; color: var(--text-muted); }
-    .kpi-sub { margin-top: 4px; font-size: 12px; color: var(--text-muted); }
+    .kpi-main { margin-top: 8px; display: flex; align-items: baseline; gap: 5px; }
+    .kpi-value { font-size: 27px; font-weight: 800; letter-spacing: -0.03em; }
+    .kpi-unit { font-size: 12px; font-weight: 600; color: var(--text-muted); }
+    .kpi-sub { margin-top: 4px; font-size: 11.5px; color: var(--text-muted); }
     .kpi-foot {
-      margin-top: 12px;
-      padding-top: 10px;
+      margin-top: 10px;
+      padding-top: 9px;
       border-top: 1px solid var(--border);
       font-size: 11px;
       color: var(--text-muted);
     }
-    .breakdown-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-    .dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      margin-right: 4px;
-    }
-    .prog-row { margin-top: 8px; }
-    .prog-head {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      margin-bottom: 4px;
-    }
-    .prog-track {
-      height: 7px;
-      border-radius: 999px;
-      background: var(--card-2);
-      overflow: hidden;
-    }
-    .prog-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.35s ease;
-    }
+    .breakdown-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 3px; }
+    .prog-track { height: 7px; border-radius: 999px; background: var(--card-2); overflow: hidden; margin-top: 6px; position: relative; }
+    .prog-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
 
     /* =========================================================================
        CHARTS
@@ -565,33 +579,15 @@
       grid-template-columns: 1fr;
       gap: 14px;
     }
-    @media (min-width: 980px) {
-      .charts-grid { grid-template-columns: 1.45fr 1fr; }
-    }
+    @media (min-width: 980px) { .charts-grid { grid-template-columns: 1.35fr 1fr; } }
     .chart-title { font-size: 15px; font-weight: 700; }
     .chart-subtitle { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 14px;
-      margin: 10px 0 6px;
-      font-size: 11px;
-      color: var(--text-muted);
-    }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 10px 0 6px; font-size: 11px; color: var(--text-muted); }
     .legend-item { display: inline-flex; align-items: center; gap: 5px; }
     .swatch { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
     .swatch-line { width: 14px; height: 2px; display: inline-block; }
-    .chart-wrap {
-      position: relative;
-      width: 100%;
-      touch-action: pan-y;
-      user-select: none;
-    }
-    .chart-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
+    .chart-wrap { position: relative; width: 100%; touch-action: pan-y; user-select: none; }
+    .chart-svg { width: 100%; height: auto; display: block; }
     .tooltip {
       display: none;
       position: absolute;
@@ -603,7 +599,7 @@
       border-radius: 12px;
       padding: 10px 12px;
       font-size: 11px;
-      min-width: 175px;
+      min-width: 185px;
       box-shadow: 0 10px 26px rgba(0,0,0,0.45);
     }
     .tooltip.visible { display: block; }
@@ -616,12 +612,7 @@
       padding-bottom: 4px;
       border-bottom: 1px solid rgba(148, 163, 184, 0.2);
     }
-    .tt-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 2px;
-    }
+    .tt-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 2px; }
 
     /* =========================================================================
        TABLE
@@ -634,35 +625,22 @@
       flex-wrap: wrap;
       margin-bottom: 10px;
     }
-    .table-scroll {
-      overflow-x: auto;
-      margin: 0 -14px -14px;
-      border-top: 1px solid var(--border);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12px;
-      white-space: nowrap;
-    }
+    .table-scroll { overflow-x: auto; margin: 0 -14px -14px; border-top: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; white-space: nowrap; }
     th {
       background: var(--card-2);
       color: var(--text-muted);
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 9px 10px;
+      padding: 9px 9px;
       text-align: right;
       border-bottom: 1px solid var(--border);
     }
     th:first-child, td:first-child { text-align: left; padding-left: 14px; }
     th:nth-child(2), td:nth-child(2) { text-align: center; }
     th:last-child, td:last-child { padding-right: 14px; }
-    td {
-      padding: 8px 10px;
-      text-align: right;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
-    }
+    td { padding: 8px 9px; text-align: right; border-bottom: 1px solid rgba(148, 163, 184, 0.08); }
     tbody tr:hover { background: var(--card-2); }
 
     /* =========================================================================
@@ -677,27 +655,22 @@
       backdrop-filter: blur(4px);
       align-items: flex-end;
       justify-content: center;
-      padding: 0;
     }
-    @media (min-width: 640px) {
-      .modal-backdrop { align-items: center; padding: 16px; }
-    }
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; padding: 16px; } }
     .modal-backdrop.open { display: flex; }
     .modal {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 22px 22px 0 0;
       width: 100%;
-      max-width: 720px;
+      max-width: 740px;
       max-height: 92vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
       box-shadow: 0 24px 60px rgba(0,0,0,0.6);
     }
-    @media (min-width: 640px) {
-      .modal { border-radius: 20px; }
-    }
+    @media (min-width: 640px) { .modal { border-radius: 20px; } }
     .modal-head {
       padding: 14px 18px;
       border-bottom: 1px solid var(--border);
@@ -706,13 +679,7 @@
       align-items: center;
     }
     .modal-head h2 { font-size: 16px; font-weight: 800; }
-    .modal-body {
-      padding: 16px 18px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .modal-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
     .modal-foot {
       padding: 12px 18px;
       border-top: 1px solid var(--border);
@@ -723,12 +690,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .set-box {
-      background: var(--card-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-    }
+    .set-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
     .set-box h3 {
       font-size: 11px;
       font-weight: 800;
@@ -737,21 +699,9 @@
       color: var(--amber);
       margin-bottom: 10px;
     }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-    @media (min-width: 560px) {
-      .form-grid-3 { grid-template-columns: repeat(3, 1fr); }
-    }
-    .field label {
-      display: block;
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 560px) { .form-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+    .field label { display: block; font-size: 11px; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
     .field input {
       width: 100%;
       padding: 8px 10px;
@@ -772,19 +722,13 @@
       margin-bottom: 8px;
     }
     .array-row:last-child { margin-bottom: 0; }
-    .btn {
-      padding: 9px 14px;
-      border-radius: 11px;
-      font-size: 12px;
-      font-weight: 700;
-      transition: opacity 0.15s;
-    }
+    .btn { padding: 9px 14px; border-radius: 11px; font-size: 12px; font-weight: 700; }
     .btn-primary { background: var(--amber); color: #0b1120; }
     .btn-ghost { background: var(--card); border: 1px solid var(--border); color: var(--text); }
     .btn-danger { background: var(--red-soft); color: var(--red); border: 1px solid rgba(244, 63, 94, 0.35); }
 
     /* =========================================================================
-       TOAST
+       TOAST & UTILITIES
        ========================================================================= */
     .toast-container {
       position: fixed;
@@ -814,12 +758,7 @@
     .toast-success { background: #059669; border-color: #10b981; }
     .toast-warn { background: #d97706; border-color: #f59e0b; color: #0b1120; }
 
-    .footer {
-      margin-top: 22px;
-      text-align: center;
-      font-size: 11px;
-      color: var(--text-dim);
-    }
+    .footer { margin-top: 22px; text-align: center; font-size: 11px; color: var(--text-dim); }
     .footer a { color: var(--amber); text-decoration: none; }
     .text-amber { color: var(--amber); }
     .text-blue { color: var(--blue); }
@@ -900,7 +839,7 @@
             <span id="themeIcon">☀️</span>
           </button>
 
-          <button type="button" id="btnSettings" class="icon-btn" title="Einstellungen">
+          <button type="button" id="btnSettings" class="icon-btn" title="Anlage & Einstellungen">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="3"></circle>
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
@@ -917,36 +856,20 @@
       <button type="button" id="btnRetryFetch" class="banner-btn">Erneut laden</button>
     </div>
 
-    <!-- LIVE CONTROLS CARD -->
+    <!-- QUICK CONTROLS BAR -->
     <section class="card section-gap">
-      <div class="controls-grid">
+      <div class="quick-grid">
         <div>
           <div class="slider-head">
-            <label for="slFoxSoc">Fox ESS Start-SoC (24 kWh)</label>
-            <span id="valFoxSoc" class="slider-val text-amber">20 %</span>
+            <label for="slHouseLoad">Hausverbrauch / Tag (ohne Wallbox)</label>
+            <span id="valHouseLoad" class="slider-val text-purple">16 kWh</span>
           </div>
-          <input id="slFoxSoc" type="range" min="0" max="100" step="5" value="20" />
-        </div>
-
-        <div>
-          <div class="slider-head">
-            <label for="slEcoSoc">EcoFlow Start-SoC (5 kWh)</label>
-            <span id="valEcoSoc" class="slider-val text-green">15 %</span>
-          </div>
-          <input id="slEcoSoc" type="range" min="0" max="100" step="5" value="15" class="range-green" />
-        </div>
-
-        <div>
-          <div class="slider-head">
-            <label for="slHouseLoad">Hausverbrauch / Tag</label>
-            <span id="valHouseLoad" class="slider-val text-purple">14 kWh</span>
-          </div>
-          <input id="slHouseLoad" type="range" min="4" max="35" step="1" value="14" class="range-purple" />
+          <input id="slHouseLoad" type="range" min="4" max="40" step="1" value="16" class="range-purple" />
         </div>
 
         <div>
           <div class="slider-head" style="margin-bottom:6px">
-            <label>Wallbox / Verbraucher-Schwelle</label>
+            <label>Wallbox / Großverbraucher-Schwelle</label>
           </div>
           <div class="wb-pills">
             <button type="button" data-wb="1.4" class="wb-pill">1,4 kW</button>
@@ -954,8 +877,11 @@
             <button type="button" data-wb="7.4" class="wb-pill active">7,4 kW</button>
             <button type="button" data-wb="11" class="wb-pill">11 kW</button>
           </div>
+        </div>
+
+        <div>
           <label class="toggle-row">
-            <span>Pergola-Verschattung aktiv</span>
+            <span>Pergola-Verschattung (Sep–Apr)</span>
             <span class="switch">
               <input id="chkShading" type="checkbox" checked />
               <span class="switch-track"></span>
@@ -965,12 +891,93 @@
       </div>
     </section>
 
+    <!-- COLLAPSIBLE BATTERY LIMITS & SOC CARD -->
+    <section id="limitsCard" class="card limits-card open section-gap">
+      <button type="button" id="btnToggleLimits" class="limits-header" aria-expanded="true">
+        <div>
+          <div class="limits-title">🔋 Speicher-Steuerung &amp; Limits (Min-SoC / Max-SoC)</div>
+          <div id="limitsSummary" class="limits-summary">Fox ESS: 25–100% (18,0 kWh) • EcoFlow: 30–90% (3,0 kWh)</div>
+        </div>
+        <div class="limits-chevron" aria-hidden="true">▾</div>
+      </button>
+
+      <div class="limits-body">
+        <div class="limits-grid">
+          <!-- Fox ESS Controls -->
+          <div class="bat-box">
+            <div class="bat-box-head">
+              <span class="bat-box-title text-amber">Fox ESS H3-Pro (24 kWh)</span>
+              <span id="foxUsableBadge" class="badge badge-amber">Nutzbar: 25%–100% = 18,0 kWh</span>
+            </div>
+            <div>
+              <div class="slider-head">
+                <label for="slFoxSoc">Aktueller Start-SoC</label>
+                <span id="valFoxSoc" class="slider-val text-amber">40 %</span>
+              </div>
+              <input id="slFoxSoc" type="range" min="0" max="100" step="5" value="40" />
+            </div>
+            <div class="stepper-grid">
+              <div class="stepper-box">
+                <div class="stepper-label">Entladelimit (Min-SoC)</div>
+                <div class="stepper-ctrl">
+                  <button type="button" class="step-btn" data-step="foxMin" data-delta="-5" aria-label="Fox Min-SoC verringern">−</button>
+                  <span id="valFoxMin" class="step-val text-amber">25 %</span>
+                  <button type="button" class="step-btn" data-step="foxMin" data-delta="5" aria-label="Fox Min-SoC erhöhen">+</button>
+                </div>
+              </div>
+              <div class="stepper-box">
+                <div class="stepper-label">Ladelimit (Max-SoC)</div>
+                <div class="stepper-ctrl">
+                  <button type="button" class="step-btn" data-step="foxMax" data-delta="-5" aria-label="Fox Max-SoC verringern">−</button>
+                  <span id="valFoxMax" class="step-val text-amber">100 %</span>
+                  <button type="button" class="step-btn" data-step="foxMax" data-delta="5" aria-label="Fox Max-SoC erhöhen">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- EcoFlow Controls -->
+          <div class="bat-box">
+            <div class="bat-box-head">
+              <span class="bat-box-title text-green">EcoFlow STREAM Ultra (5 kWh)</span>
+              <span id="ecoUsableBadge" class="badge badge-green">Nutzbar: 30%–90% = 3,0 kWh</span>
+            </div>
+            <div>
+              <div class="slider-head">
+                <label for="slEcoSoc">Aktueller Start-SoC</label>
+                <span id="valEcoSoc" class="slider-val text-green">50 %</span>
+              </div>
+              <input id="slEcoSoc" type="range" min="0" max="100" step="5" value="50" class="range-green" />
+            </div>
+            <div class="stepper-grid">
+              <div class="stepper-box">
+                <div class="stepper-label">Entladelimit (Min-SoC)</div>
+                <div class="stepper-ctrl">
+                  <button type="button" class="step-btn" data-step="ecoMin" data-delta="-5" aria-label="EcoFlow Min-SoC verringern">−</button>
+                  <span id="valEcoMin" class="step-val text-green">30 %</span>
+                  <button type="button" class="step-btn" data-step="ecoMin" data-delta="5" aria-label="EcoFlow Min-SoC erhöhen">+</button>
+                </div>
+              </div>
+              <div class="stepper-box">
+                <div class="stepper-label">Ladelimit (Max-SoC)</div>
+                <div class="stepper-ctrl">
+                  <button type="button" class="step-btn" data-step="ecoMax" data-delta="-5" aria-label="EcoFlow Max-SoC verringern">−</button>
+                  <span id="valEcoMax" class="step-val text-green">90 %</span>
+                  <button type="button" class="step-btn" data-step="ecoMax" data-delta="5" aria-label="EcoFlow Max-SoC erhöhen">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 7-DAY FORECAST STRIP -->
     <section class="section-gap">
       <div id="daysStrip" class="days-strip"></div>
     </section>
 
-    <!-- 4 KPI CARDS -->
+    <!-- 5 KPI CARDS -->
     <section class="kpi-grid section-gap">
       <!-- KPI 1: Gesamtertrag -->
       <div class="card">
@@ -982,7 +989,7 @@
           <span id="kpiTotalKwh" class="kpi-value">--</span>
           <span class="kpi-unit">kWh</span>
         </div>
-        <div id="kpiSpan" class="kpi-sub">Spanne (ICON/ECMWF): -- – -- kWh</div>
+        <div id="kpiSpan" class="kpi-sub">Spanne: -- – -- kWh</div>
         <div class="kpi-foot breakdown-3">
           <div><span class="dot" style="background:var(--amber)"></span>SO<br><strong id="kpiSo" style="color:var(--text)">--</strong></div>
           <div><span class="dot" style="background:var(--blue)"></span>NW<br><strong id="kpiNw" style="color:var(--text)">--</strong></div>
@@ -1001,43 +1008,50 @@
           <span class="kpi-unit">kW</span>
         </div>
         <div id="kpiPeakTime" class="kpi-sub">Peak um --:00 Uhr</div>
-        <div class="kpi-foot" style="display:flex; justify-content:space-between; gap:8px;">
-          <span>Ø Bewölkung: <strong id="kpiCloud" style="color:var(--text)">-- %</strong></span>
+        <div class="kpi-foot" style="display:flex; justify-content:space-between; gap:6px;">
+          <span>☁️ <strong id="kpiCloud" style="color:var(--text)">--%</strong></span>
           <span>Temp: <strong id="kpiTemp" style="color:var(--text)">–</strong></span>
         </div>
       </div>
 
-      <!-- KPI 3: Speicher-Check -->
+      <!-- KPI 3: Fox ESS -->
       <div class="card">
         <div class="kpi-head">
-          <span>Speicher-Check</span>
-          <span class="badge">29 kWh</span>
+          <span>Fox ESS (24 kWh)</span>
+          <span id="kpiFoxLimits" class="badge badge-amber">25–100%</span>
         </div>
-        <div class="prog-row">
-          <div class="prog-head">
-            <span>Fox ESS (24 kWh)</span>
-            <strong id="kpiFoxText" class="text-amber">-- %</strong>
-          </div>
-          <div class="prog-track">
-            <div id="kpiFoxBar" class="prog-fill" style="width:0%; background:var(--amber)"></div>
-          </div>
+        <div class="kpi-main">
+          <span id="kpiFoxPeak" class="kpi-value text-amber">--</span>
+          <span class="kpi-unit">% Peak</span>
         </div>
-        <div class="prog-row">
-          <div class="prog-head">
-            <span>EcoFlow (5 kWh)</span>
-            <strong id="kpiEcoText" class="text-green">-- %</strong>
-          </div>
-          <div class="prog-track">
-            <div id="kpiEcoBar" class="prog-fill" style="width:0%; background:var(--green)"></div>
-          </div>
+        <div id="kpiFoxSub" class="kpi-sub">Nutzbar: 18,0 kWh</div>
+        <div class="prog-track">
+          <div id="kpiFoxBar" class="prog-fill" style="width:0%; background:var(--amber)"></div>
         </div>
-        <div id="kpiEcoClip" class="kpi-foot">✓ Keine EcoFlow-Abregelung</div>
+        <div id="kpiGridImport" class="kpi-foot">Netzbezug: <strong style="color:var(--text)">0,0 kWh</strong></div>
       </div>
 
-      <!-- KPI 4: Wallbox-Ladefenster -->
+      <!-- KPI 4: EcoFlow Pergola -->
       <div class="card">
         <div class="kpi-head">
-          <span>Wallbox-Ladefenster</span>
+          <span>EcoFlow (5 kWh)</span>
+          <span id="kpiEcoLimits" class="badge badge-green">30–90%</span>
+        </div>
+        <div class="kpi-main">
+          <span id="kpiEcoPeak" class="kpi-value text-green">--</span>
+          <span class="kpi-unit">% Peak</span>
+        </div>
+        <div id="kpiEcoSub" class="kpi-sub">Nutzbar: 3,0 kWh</div>
+        <div class="prog-track">
+          <div id="kpiEcoBar" class="prog-fill" style="width:0%; background:var(--green)"></div>
+        </div>
+        <div id="kpiEcoClip" class="kpi-foot">✓ Keine Abregelung</div>
+      </div>
+
+      <!-- KPI 5: Wallbox & Überschuss -->
+      <div class="card">
+        <div class="kpi-head">
+          <span>Wallbox-Fenster</span>
           <span id="kpiWbBadge" class="badge badge-green">≥ 7,4 kW</span>
         </div>
         <div class="kpi-main">
@@ -1046,7 +1060,7 @@
         </div>
         <div id="kpiWbWindow" class="kpi-sub" style="font-weight:600; color:var(--text)">Kein Fenster</div>
         <div class="kpi-foot" style="display:flex; justify-content:space-between;">
-          <span>Autarkie Hauslast:</span>
+          <span>Autarkie Haus:</span>
           <strong id="kpiAutarky" style="color:var(--text)">-- %</strong>
         </div>
       </div>
@@ -1056,31 +1070,33 @@
     <section class="charts-grid section-gap">
       <!-- Chart 1: Hourly PV -->
       <div class="card">
-        <div class="chart-title">Stündlicher Ertragsverlauf (kW)</div>
+        <div class="chart-title">Leistungsverlauf (kW)</div>
         <div class="chart-subtitle">Tippen oder Maus bewegen für exakte Stundenwerte</div>
         <div class="legend">
-          <span class="legend-item"><span class="swatch" style="background:var(--amber)"></span>Dach SO</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--blue)"></span>Dach NW</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--amber)"></span>SO</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--blue)"></span>NW</span>
           <span class="legend-item"><span class="swatch" style="background:var(--green)"></span>Pergola</span>
           <span class="legend-item"><span class="swatch-line" style="background:var(--chart-total); height:3px"></span>Gesamt</span>
+          <span class="legend-item"><span class="swatch-line" style="border-top:2px dotted var(--purple)"></span>Hauslast</span>
           <span class="legend-item"><span class="swatch-line" style="border-top:2px dashed var(--green)"></span>Wallbox</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--band-fill); border:1px solid var(--border)"></span>ICON/ECMWF Band</span>
         </div>
-        <div class="chart-wrap" id="pvChartWrap">
+        <div class="chart-wrap">
           <svg id="pvSvg" class="chart-svg" viewBox="0 0 640 260" preserveAspectRatio="xMidYMid meet"></svg>
           <div id="pvTooltip" class="tooltip"></div>
         </div>
       </div>
 
-      <!-- Chart 2: Hourly Battery SoC -->
+      <!-- Chart 2: Hourly Battery SoC with Min/Max Limits -->
       <div class="card">
-        <div class="chart-title">Stündlicher Speicherverlauf (0–100 %)</div>
-        <div class="chart-subtitle">Fox ESS (24 kWh) &amp; EcoFlow STREAM Ultra (5 kWh)</div>
+        <div class="chart-title">Speicher-Verlauf (SoC 0–100 %)</div>
+        <div class="chart-subtitle">Inkl. gestrichelter Min-/Max-Limits &amp; Sperrbereiche</div>
         <div class="legend">
-          <span class="legend-item"><span class="swatch-line" style="background:var(--amber); height:3px"></span>Fox ESS SoC</span>
-          <span class="legend-item"><span class="swatch-line" style="background:var(--green); height:3px"></span>EcoFlow SoC</span>
+          <span class="legend-item"><span class="swatch-line" style="background:var(--amber); height:3px"></span>Fox ESS</span>
+          <span class="legend-item"><span class="swatch-line" style="border-top:2px dashed var(--amber)"></span>Fox Limits</span>
+          <span class="legend-item"><span class="swatch-line" style="background:var(--green); height:3px"></span>EcoFlow</span>
+          <span class="legend-item"><span class="swatch-line" style="border-top:2px dashed var(--green)"></span>Eco Limits</span>
         </div>
-        <div class="chart-wrap" id="batChartWrap">
+        <div class="chart-wrap">
           <svg id="batSvg" class="chart-svg" viewBox="0 0 460 260" preserveAspectRatio="xMidYMid meet"></svg>
           <div id="batTooltip" class="tooltip"></div>
         </div>
@@ -1091,8 +1107,8 @@
     <section class="card">
       <div class="table-header">
         <div>
-          <div class="chart-title">Stundentabelle <span id="tableDayLabel" style="color:var(--amber)"></span></div>
-          <div class="chart-subtitle">Alle relevanten Tagesstunden im Überblick</div>
+          <div class="chart-title">Stündliche Detailtabelle <span id="tableDayLabel" style="color:var(--amber)"></span></div>
+          <div class="chart-subtitle">Erzeugung, Speicher-SoC, Überschuss, Netzbezug &amp; EcoFlow-Abregelung</div>
         </div>
         <button type="button" id="btnTableCsv" class="icon-btn icon-btn-amber">
           <span>Diese Tabelle als CSV</span>
@@ -1105,13 +1121,14 @@
               <th>Zeit</th>
               <th>Wetter</th>
               <th>Temp</th>
-              <th style="color:var(--amber)">SO (kW)</th>
-              <th style="color:var(--blue)">NW (kW)</th>
-              <th style="color:var(--green)">Perg. (kW)</th>
+              <th style="color:var(--amber)">SO</th>
+              <th style="color:var(--blue)">NW</th>
+              <th style="color:var(--green)">Perg.</th>
               <th>Gesamt</th>
-              <th>Fox</th>
-              <th>Eco</th>
-              <th>Überschuss</th>
+              <th style="color:var(--amber)">Fox %</th>
+              <th style="color:var(--green)">Eco %</th>
+              <th>Übersch./Netz</th>
+              <th style="color:var(--red)">Abreg.</th>
             </tr>
           </thead>
           <tbody id="hourlyTbody"></tbody>
@@ -1126,13 +1143,12 @@
 
   <!-- SETTINGS MODAL -->
   <div id="settingsBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-    <div class="modal" id="settingsModal">
+    <div class="modal">
       <div class="modal-head">
-        <h2 id="settingsTitle">Anlage &amp; Parameter</h2>
+        <h2 id="settingsTitle">Anlage &amp; Speicher-Parameter</h2>
         <button type="button" id="btnCloseModal" class="icon-btn" aria-label="Schließen">✕</button>
       </div>
       <div class="modal-body">
-        <!-- Standort -->
         <div class="set-box">
           <h3>Standort</h3>
           <div class="form-grid form-grid-3">
@@ -1142,32 +1158,39 @@
           </div>
         </div>
 
-        <!-- PV-Flächen -->
         <div class="set-box">
           <h3>PV-Flächen (mit Live-Kompass)</h3>
           <div id="settingsArrays"></div>
         </div>
 
-        <!-- Speicher & Wechselrichter -->
         <div class="set-box">
-          <h3>Speicher &amp; Wechselrichter</h3>
+          <h3>Fox ESS H3-Pro-25.0</h3>
           <div class="form-grid">
-            <div class="field"><label for="setFoxLimit">Fox ESS AC-Limit (kW)</label><input id="setFoxLimit" type="number" step="0.5" min="1" /></div>
-            <div class="field"><label for="setFoxCap">Fox ESS Speicher (kWh)</label><input id="setFoxCap" type="number" step="0.5" min="0" /></div>
-            <div class="field"><label for="setEcoLimit">EcoFlow Einspeiselimit (kW)</label><input id="setEcoLimit" type="number" step="0.1" min="0.1" /></div>
-            <div class="field"><label for="setEcoCap">EcoFlow Speicher (kWh)</label><input id="setEcoCap" type="number" step="0.5" min="0" /></div>
-            <div class="field"><label for="setPr">Wirkungsgrad / PR (%)</label><input id="setPr" type="number" step="1" min="50" max="100" /></div>
-            <div class="field"><label for="setCalib">Kalibrierungsfaktor (z. B. 1.00)</label><input id="setCalib" type="number" step="0.02" min="0.5" max="1.5" /></div>
+            <div class="field"><label for="setFoxLimit">AC-Wechselrichter-Limit (kW)</label><input id="setFoxLimit" type="number" step="0.5" min="1" /></div>
+            <div class="field"><label for="setFoxCap">Speicherkapazität (kWh)</label><input id="setFoxCap" type="number" step="0.5" min="0" /></div>
+            <div class="field"><label for="setFoxMin">Entladelimit Min-SoC (%)</label><input id="setFoxMin" type="number" step="5" min="0" max="95" /></div>
+            <div class="field"><label for="setFoxMax">Ladelimit Max-SoC (%)</label><input id="setFoxMax" type="number" step="5" min="50" max="100" /></div>
           </div>
         </div>
 
-        <!-- Pergola Verschattung -->
         <div class="set-box">
-          <h3>Pergola-Verschattung (Sep – Apr)</h3>
+          <h3>EcoFlow STREAM Ultra (Pergola)</h3>
+          <div class="form-grid">
+            <div class="field"><label for="setEcoLimit">Max. Einspeisung Haus (kW)</label><input id="setEcoLimit" type="number" step="0.1" min="0.1" /></div>
+            <div class="field"><label for="setEcoCap">Speicherkapazität (kWh)</label><input id="setEcoCap" type="number" step="0.5" min="0" /></div>
+            <div class="field"><label for="setEcoMin">Entladelimit Min-SoC (%)</label><input id="setEcoMin" type="number" step="5" min="0" max="95" /></div>
+            <div class="field"><label for="setEcoMax">Ladelimit Max-SoC (%)</label><input id="setEcoMax" type="number" step="5" min="50" max="100" /></div>
+          </div>
+        </div>
+
+        <div class="set-box">
+          <h3>Wirkungsgrad &amp; Pergola-Verschattung (Sep – Apr)</h3>
           <div class="form-grid form-grid-3">
-            <div class="field"><label for="setShadeMorningEnd">Morgens bis (Uhr)</label><input id="setShadeMorningEnd" type="number" step="0.5" min="6" max="14" /></div>
+            <div class="field"><label for="setPr">Performance Ratio (%)</label><input id="setPr" type="number" step="1" min="50" max="100" /></div>
+            <div class="field"><label for="setCalib">Kalibrierungsfaktor</label><input id="setCalib" type="number" step="0.02" min="0.5" max="1.5" /></div>
+            <div class="field"><label for="setShadeLoss">Schatten-Dämpfung (%)</label><input id="setShadeLoss" type="number" step="5" min="0" max="95" /></div>
+            <div class="field"><label for="setShadeMorningEnd">Vormittags bis (Uhr)</label><input id="setShadeMorningEnd" type="number" step="0.5" min="6" max="14" /></div>
             <div class="field"><label for="setShadeEveningStart">Abends ab (Uhr)</label><input id="setShadeEveningStart" type="number" step="0.5" min="13" max="21" /></div>
-            <div class="field"><label for="setShadeLoss">Dämpfung (%)</label><input id="setShadeLoss" type="number" step="5" min="0" max="95" /></div>
           </div>
         </div>
       </div>
@@ -1186,29 +1209,22 @@
       'use strict';
 
       /* =======================================================================
-         SAFE STORAGE (try/catch + In-Memory Fallback for Sandboxed Iframes)
+         SAFE STORAGE (try/catch + In-Memory Fallback)
          ======================================================================= */
-      const memoryStore = {};
+      const memStore = {};
       function safeGet(key) {
-        try {
-          return window.localStorage.getItem(key);
-        } catch (e) {
-          return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
-        }
+        try { return window.localStorage.getItem(key); }
+        catch (e) { return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null; }
       }
       function safeSet(key, val) {
-        memoryStore[key] = val;
-        try {
-          window.localStorage.setItem(key, val);
-        } catch (e) {
-          /* ignore SecurityError / QuotaExceededError */
-        }
+        memStore[key] = val;
+        try { window.localStorage.setItem(key, val); } catch (e) {}
       }
 
-      const CFG_KEY = 'solarprognose_gemmingen_standalone_cfg_v1';
-      const CACHE_KEY = 'solarprognose_gemmingen_standalone_cache_v1';
+      const CFG_KEY = 'solarprognose_gemmingen_v4_cfg';
+      const CACHE_KEY = 'solarprognose_gemmingen_v4_cache';
 
-      /* H0-inspired hourly house load profile (sum = 1.0) */
+      /* Realistic 24h residential load profile (sum = 1.0) */
       const H0_PROFILE = [
         0.024, 0.021, 0.019, 0.019, 0.020, 0.025,
         0.038, 0.050, 0.048, 0.045, 0.044, 0.048,
@@ -1219,20 +1235,24 @@
       function defaultConfig() {
         return {
           city: 'Gemmingen',
-          lat: 49.155,
-          lon: 8.985,
+          lat: 49.15,
+          lon: 8.98,
           arrays: [
-            { id: 'so', name: 'Dach SO', system: 'A', kwp: 14.5, tilt: 29, compass: 140 },
-            { id: 'nw', name: 'Dach NW', system: 'A', kwp: 10.0, tilt: 29, compass: 320 },
-            { id: 'perg', name: 'Pergola (EcoFlow)', system: 'B', kwp: 3.0, tilt: 8, compass: 140 }
+            { id: 'so', name: 'Dach SO', kwp: 14.5, tilt: 29, compass: 140 },
+            { id: 'nw', name: 'Dach NW', kwp: 10.0, tilt: 29, compass: 320 },
+            { id: 'perg', name: 'Pergola (EcoFlow)', kwp: 3.0, tilt: 8, compass: 140 }
           ],
           foxLimitKw: 25.0,
           foxCapKwh: 24.0,
-          foxStartSoc: 20,
+          foxStartSoc: 40,
+          foxMinSoc: 25,
+          foxMaxSoc: 100,
           ecoLimitKw: 0.8,
           ecoCapKwh: 5.0,
-          ecoStartSoc: 15,
-          houseLoadKwh: 14,
+          ecoStartSoc: 50,
+          ecoMinSoc: 30,
+          ecoMaxSoc: 90,
+          houseLoadKwh: 16,
           wallboxKw: 7.4,
           prPct: 86,
           calibration: 1.0,
@@ -1240,10 +1260,22 @@
           shadeMorningEnd: 10.5,
           shadeEveningStart: 15.5,
           shadeLossPct: 45,
-          model: 'mix', // 'mix' | 'icon' | 'ecmwf'
+          model: 'mix',
           theme: 'dark',
-          csvFmt: 'de' // 'de' | 'std'
+          csvFmt: 'de',
+          limitsOpen: true
         };
+      }
+
+      function clampLimits(cfg) {
+        cfg.foxMinSoc = Math.max(0, Math.min(95, Math.round(cfg.foxMinSoc / 5) * 5));
+        cfg.foxMaxSoc = Math.max(50, Math.min(100, Math.round(cfg.foxMaxSoc / 5) * 5));
+        if (cfg.foxMinSoc > cfg.foxMaxSoc - 5) cfg.foxMinSoc = cfg.foxMaxSoc - 5;
+
+        cfg.ecoMinSoc = Math.max(0, Math.min(95, Math.round(cfg.ecoMinSoc / 5) * 5));
+        cfg.ecoMaxSoc = Math.max(50, Math.min(100, Math.round(cfg.ecoMaxSoc / 5) * 5));
+        if (cfg.ecoMinSoc > cfg.ecoMaxSoc - 5) cfg.ecoMinSoc = cfg.ecoMaxSoc - 5;
+        return cfg;
       }
 
       function loadConfig() {
@@ -1252,9 +1284,10 @@
           if (!raw) return defaultConfig();
           const parsed = JSON.parse(raw);
           const def = defaultConfig();
-          return Object.assign({}, def, parsed, {
+          const merged = Object.assign({}, def, parsed, {
             arrays: Array.isArray(parsed.arrays) && parsed.arrays.length === 3 ? parsed.arrays : def.arrays
           });
+          return clampLimits(merged);
         } catch (e) {
           return defaultConfig();
         }
@@ -1266,23 +1299,20 @@
 
       const state = {
         cfg: loadConfig(),
-        rawWeather: null, // { timestamp, source, icon: {so,nw,perg}, ecmwf: {so,nw,perg} }
+        rawWeather: null,
         days: [],
         selectedDay: 0,
         demoMode: false
       };
 
       /* =======================================================================
-         HELPERS (Azimuth, Formatting, Weather Icons, Toast)
+         HELPERS
          ======================================================================= */
-      function compassToOmAzimuth(deg) {
-        return (((deg % 360) + 360) % 360) - 180;
-      }
+      const toOpenMeteoAzimuth = (deg) => (((deg - 180) % 360) + 540) % 360 - 180;
 
       function compassToLabel(deg) {
         const dirs = ['N', 'NNO', 'NO', 'ONO', 'O', 'OSO', 'SO', 'SSO', 'S', 'SSW', 'SW', 'WSW', 'W', 'WNW', 'NW', 'NNW'];
-        const i = Math.round((((deg % 360) + 360) % 360) / 22.5) % 16;
-        return dirs[i];
+        return dirs[Math.round((((deg % 360) + 360) % 360) / 22.5) % 16];
       }
 
       function fmt(n, dec) {
@@ -1291,12 +1321,12 @@
       }
 
       function fmtTempPair(minT, maxT, withC) {
-        const hasMin = Number.isFinite(minT);
-        const hasMax = Number.isFinite(maxT);
+        const okMin = Number.isFinite(minT);
+        const okMax = Number.isFinite(maxT);
         const u = withC ? 'C' : '';
-        if (hasMin && hasMax) return Math.round(minT) + '°/' + Math.round(maxT) + '°' + u;
-        if (hasMax) return Math.round(maxT) + '°' + u;
-        if (hasMin) return Math.round(minT) + '°' + u;
+        if (okMin && okMax) return Math.round(minT) + '° / ' + Math.round(maxT) + '°' + u;
+        if (okMax) return Math.round(maxT) + '°' + u;
+        if (okMin) return Math.round(minT) + '°' + u;
         return '–';
       }
 
@@ -1325,7 +1355,7 @@
           el.style.opacity = '0';
           el.style.transform = 'translateY(8px)';
           setTimeout(function () { el.remove(); }, 260);
-        }, 2800);
+        }, 2600);
       }
 
       function compassSvg(deg) {
@@ -1345,88 +1375,62 @@
       }
 
       /* =======================================================================
-         OPEN-METEO LIVE FETCH + FAULT-TOLERANT DEMO FALLBACK
+         OPEN-METEO LIVE FETCH + SEASONAL DEMO FALLBACK
          ======================================================================= */
       function buildDemoWeather() {
         const now = new Date();
-        const times = [];
-        const dailyTime = [];
-        const dailyMin = [];
-        const dailyMax = [];
-        const dailyWmo = [];
+        const mNow = now.getMonth() + 1;
+        const isSummer = mNow >= 5 && mNow <= 8;
+        const isWinter = mNow === 11 || mNow === 12 || mNow <= 2;
+        const peakIrr = isSummer ? 860 : isWinter ? 380 : 620;
+        const tBase = isSummer ? 17 : isWinter ? 1 : 9;
 
         const dayProfiles = [
-          { cloud: 25, tMin: 1, tMax: 7, wmo: 1, sun: 0.78 },
-          { cloud: 55, tMin: 0, tMax: 6, wmo: 2, sun: 0.58 },
-          { cloud: 80, tMin: -1, tMax: 4, wmo: 3, sun: 0.32 },
-          { cloud: 15, tMin: -2, tMax: 5, wmo: 0, sun: 0.90 },
-          { cloud: 40, tMin: 1, tMax: 8, wmo: 2, sun: 0.68 },
-          { cloud: 70, tMin: 2, tMax: 7, wmo: 61, sun: 0.36 },
-          { cloud: 30, tMin: 0, tMax: 6, wmo: 1, sun: 0.74 }
+          { cloud: 22, dT: 5, wmo: 1, sun: 0.82 },
+          { cloud: 52, dT: 4, wmo: 2, sun: 0.58 },
+          { cloud: 78, dT: 3, wmo: 3, sun: 0.30 },
+          { cloud: 14, dT: 6, wmo: 0, sun: 0.92 },
+          { cloud: 38, dT: 5, wmo: 2, sun: 0.68 },
+          { cloud: 72, dT: 4, wmo: 61, sun: 0.35 },
+          { cloud: 28, dT: 5, wmo: 1, sun: 0.76 }
         ];
 
         const makeSeries = function (factor, shiftHr, noise) {
-          const gti = [];
-          const temp = [];
-          const cloud = [];
-          const wmo = [];
+          const times = [], gti = [], temp = [], cloud = [], wmo = [];
+          const dTime = [], dMin = [], dMax = [], dWmo = [];
           for (let d = 0; d < 7; d++) {
             const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d);
-            const y = dt.getFullYear();
-            const m = String(dt.getMonth() + 1).padStart(2, '0');
-            const dayStr = String(dt.getDate()).padStart(2, '0');
-            const dateIso = y + '-' + m + '-' + dayStr;
-            if (times.length < 168) {
-              dailyTime.push(dateIso);
-              dailyMin.push(dayProfiles[d].tMin);
-              dailyMax.push(dayProfiles[d].tMax);
-              dailyWmo.push(dayProfiles[d].wmo);
-            }
-            const prof = dayProfiles[d];
+            const dateIso = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+            const p = dayProfiles[d];
+            const minT = tBase - 2 + (d % 3) - 1;
+            const maxT = minT + p.dT + 2;
+            dTime.push(dateIso);
+            dMin.push(minT);
+            dMax.push(maxT);
+            dWmo.push(p.wmo);
             for (let h = 0; h < 24; h++) {
-              if (times.length < 168) {
-                times.push(dateIso + 'T' + String(h).padStart(2, '0') + ':00');
-              }
-              const solar = Math.max(0, Math.sin(((h - 7.2 + shiftHr) / 10.6) * Math.PI));
-              const irr = Math.round(solar * 620 * prof.sun * factor * noise);
-              const tVal = prof.tMin + (prof.tMax - prof.tMin) * Math.max(0, Math.sin(((h - 5) / 18) * Math.PI));
-              gti.push(irr);
-              temp.push(Number(tVal.toFixed(1)));
-              cloud.push(prof.cloud);
-              wmo.push(prof.wmo);
+              times.push(dateIso + 'T' + String(h).padStart(2, '0') + ':00');
+              const span = isSummer ? 14 : isWinter ? 8.5 : 11;
+              const start = isSummer ? 5.5 : isWinter ? 8.0 : 6.8;
+              const solar = Math.max(0, Math.sin(((h - start + shiftHr) / span) * Math.PI));
+              gti.push(Math.round(solar * peakIrr * p.sun * factor * noise));
+              const tv = minT + (maxT - minT) * Math.max(0, Math.sin(((h - 5) / 18) * Math.PI));
+              temp.push(Number(tv.toFixed(1)));
+              cloud.push(p.cloud);
+              wmo.push(p.wmo);
             }
           }
           return {
-            hourly: {
-              time: times.slice(),
-              global_tilted_irradiance: gti,
-              shortwave_radiation: gti,
-              temperature_2m: temp,
-              cloud_cover: cloud,
-              weather_code: wmo
-            },
-            daily: {
-              time: dailyTime.slice(),
-              temperature_2m_min: dailyMin.slice(),
-              temperature_2m_max: dailyMax.slice(),
-              weather_code: dailyWmo.slice()
-            }
+            hourly: { time: times, global_tilted_irradiance: gti, shortwave_radiation: gti, temperature_2m: temp, cloud_cover: cloud, weather_code: wmo },
+            daily: { time: dTime, temperature_2m_min: dMin, temperature_2m_max: dMax, weather_code: dWmo }
           };
         };
 
         return {
           timestamp: Date.now(),
           source: 'Demo-Daten',
-          icon: {
-            so: makeSeries(1.0, 0.3, 1.0),
-            nw: makeSeries(0.55, -0.4, 1.0),
-            perg: makeSeries(0.82, 0.2, 1.0)
-          },
-          ecmwf: {
-            so: makeSeries(1.0, 0.3, 0.91),
-            nw: makeSeries(0.55, -0.4, 0.91),
-            perg: makeSeries(0.82, 0.2, 0.91)
-          }
+          icon: { so: makeSeries(1.0, 0.3, 1.0), nw: makeSeries(0.55, -0.4, 1.0), perg: makeSeries(0.84, 0.2, 1.0) },
+          ecmwf: { so: makeSeries(1.0, 0.3, 0.90), nw: makeSeries(0.55, -0.4, 0.90), perg: makeSeries(0.84, 0.2, 0.90) }
         };
       }
 
@@ -1436,7 +1440,7 @@
           '?latitude=' + encodeURIComponent(lat) +
           '&longitude=' + encodeURIComponent(lon) +
           '&hourly=global_tilted_irradiance,shortwave_radiation,temperature_2m,cloud_cover,weather_code' +
-          '&daily=temperature_2m_min,temperature_2m_max,weather_code' +
+          '&daily=temperature_2m_max,temperature_2m_min,weather_code,sunrise,sunset' +
           '&forecast_days=7&timezone=Europe%2FBerlin' +
           '&tilt=' + encodeURIComponent(tilt) +
           '&azimuth=' + encodeURIComponent(omAz) +
@@ -1444,9 +1448,7 @@
         const res = await fetch(url);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const json = await res.json();
-        if (!json || !json.hourly || !Array.isArray(json.hourly.time)) {
-          throw new Error('Ungültige Antwort');
-        }
+        if (!json || !json.hourly || !Array.isArray(json.hourly.time)) throw new Error('Invalid JSON');
         return json;
       }
 
@@ -1455,42 +1457,38 @@
         if (iconEl) iconEl.classList.add('spin');
 
         const cfg = state.cfg;
-        const arrs = cfg.arrays;
         const models = [
-          { key: 'icon', api: 'icon_seamless' },
+          { key: 'icon', api: 'best_match' },
           { key: 'ecmwf', api: 'ecmwf_ifs025' }
         ];
 
         const jobs = [];
         models.forEach(function (m) {
-          arrs.forEach(function (a) {
-            const az = compassToOmAzimuth(a.compass);
+          cfg.arrays.forEach(function (a) {
+            const omAz = toOpenMeteoAzimuth(a.compass);
             jobs.push(
-              fetchOne(cfg.lat, cfg.lon, a.tilt, az, m.api)
-                .then(function (data) { return { model: m.key, arrId: a.id, ok: true, data: data }; })
-                .catch(function () { return { model: m.key, arrId: a.id, ok: false }; })
+              fetchOne(cfg.lat, cfg.lon, a.tilt, omAz, m.api).then(function (data) {
+                return { model: m.key, arrId: a.id, data: data };
+              })
             );
           });
         });
 
         try {
-          const settled = await Promise.all(jobs);
-          const result = { timestamp: Date.now(), source: 'Open-Meteo Live', icon: {}, ecmwf: {} };
+          const settled = await Promise.allSettled(jobs);
+          const result = { timestamp: Date.now(), source: 'Open-Meteo', icon: {}, ecmwf: {} };
           let okCount = 0;
 
-          settled.forEach(function (item) {
-            if (item.ok) {
-              result[item.model][item.arrId] = item.data;
+          settled.forEach(function (s) {
+            if (s.status === 'fulfilled' && s.value) {
+              result[s.value.model][s.value.arrId] = s.value.data;
               okCount++;
             }
           });
 
           const hasIcon = Object.keys(result.icon).length === 3;
           const hasEcmwf = Object.keys(result.ecmwf).length === 3;
-
-          if (okCount === 0 || (!hasIcon && !hasEcmwf)) {
-            throw new Error('Kein vollständiges Modell verfügbar');
-          }
+          if (okCount === 0 || (!hasIcon && !hasEcmwf)) throw new Error('Keine vollständigen Modelldaten');
 
           if (!hasIcon) result.icon = null;
           if (!hasEcmwf) result.ecmwf = null;
@@ -1502,21 +1500,20 @@
           setBanner(false);
           if (manual) toast('Wetterdaten aktualisiert (' + result.source + ')', 'success');
         } catch (err) {
-          // Try cached data first, otherwise realistic demo dataset
-          let loadedCache = null;
+          let cached = null;
           try {
             const raw = safeGet(CACHE_KEY);
-            if (raw) loadedCache = JSON.parse(raw);
-          } catch (e) { /* ignore */ }
+            if (raw) cached = JSON.parse(raw);
+          } catch (e) {}
 
-          if (loadedCache && (loadedCache.icon || loadedCache.ecmwf)) {
-            state.rawWeather = loadedCache;
+          if (cached && (cached.icon || cached.ecmwf)) {
+            state.rawWeather = cached;
             state.demoMode = false;
             setBanner(true, 'Offline – zwischengespeicherte Open-Meteo-Daten aktiv.');
           } else {
             state.rawWeather = buildDemoWeather();
             state.demoMode = true;
-            setBanner(true, 'Open-Meteo in dieser Vorschau blockiert oder offline – Demo-Daten aktiv.');
+            setBanner(true, 'Open-Meteo offline oder blockiert – jahreszeitliche Demo-Daten aktiv.');
           }
           if (manual) toast('Live-Abruf fehlgeschlagen – Fallback aktiv', 'warn');
         } finally {
@@ -1529,26 +1526,19 @@
         const b = document.getElementById('statusBanner');
         const t = document.getElementById('statusBannerText');
         if (!b || !t) return;
-        if (visible) {
-          t.textContent = text;
-          b.classList.add('visible');
-        } else {
-          b.classList.remove('visible');
-        }
+        if (visible) { t.textContent = text; b.classList.add('visible'); }
+        else { b.classList.remove('visible'); }
       }
 
       /* =======================================================================
-         PHYSICS & BATTERY SIMULATION
+         PHYSICS & CONTINUOUS 7-DAY BATTERY SIMULATION (WITH MIN/MAX LIMITS)
          ======================================================================= */
       function pergolaShadingFactor(month, hour) {
         const cfg = state.cfg;
         if (!cfg.shadingActive) return 1.0;
-        // Summer (May–Aug): no shading
-        if (month >= 5 && month <= 8) return 1.0;
+        if (month >= 5 && month <= 8) return 1.0; // Summer: no shading
         const loss = Math.max(0, Math.min(0.95, cfg.shadeLossPct / 100));
-        if (hour < cfg.shadeMorningEnd || hour >= cfg.shadeEveningStart) {
-          return 1.0 - loss;
-        }
+        if (hour < cfg.shadeMorningEnd || hour >= cfg.shadeEveningStart) return 1.0 - loss;
         return 1.0;
       }
 
@@ -1558,10 +1548,9 @@
         if (irr <= 0) return 0;
         const t = Number.isFinite(tAir) ? tAir : 15;
         const tCell = t + 0.025 * irr;
-        const tempFactor = 1 - 0.0030 * Math.max(0, tCell - 25);
+        const tempFactor = 1 - 0.0035 * Math.max(0, tCell - 25);
         const shade = arr.id === 'perg' ? pergolaShadingFactor(month, hour) : 1.0;
-        const pr = cfg.prPct / 100;
-        return (irr / 1000) * arr.kwp * pr * tempFactor * cfg.calibration * shade;
+        return (irr / 1000) * arr.kwp * (cfg.prPct / 100) * tempFactor * cfg.calibration * shade;
       }
 
       function modelHourValues(modelObj, idx, month, hour) {
@@ -1573,14 +1562,11 @@
           if (!ds || !ds.hourly) return;
           const gtiArr = ds.hourly.global_tilted_irradiance || ds.hourly.shortwave_radiation || [];
           const tempArr = ds.hourly.temperature_2m || [];
-          const gti = gtiArr[idx];
-          const tAir = tempArr[idx];
-          out[a.id] = calcArrayKw(a, gti, tAir, month, hour);
+          out[a.id] = calcArrayKw(a, gtiArr[idx], tempArr[idx], month, hour);
         });
-        // Apply Fox ESS AC limit proportionally to SO + NW
-        const foxSum = out.so + out.nw;
-        if (foxSum > cfg.foxLimitKw && foxSum > 0) {
-          const scale = cfg.foxLimitKw / foxSum;
+        const roofSum = out.so + out.nw;
+        if (roofSum > cfg.foxLimitKw && roofSum > 0) {
+          const scale = cfg.foxLimitKw / roofSum;
           out.so *= scale;
           out.nw *= scale;
         }
@@ -1606,7 +1592,18 @@
         const dailyMaxArr = Array.isArray(daily.temperature_2m_max) ? daily.temperature_2m_max : [];
         const dailyWmoArr = Array.isArray(daily.weather_code) ? daily.weather_code : [];
 
-        // Group hours by date
+        // Continuous battery energy state across all 7 days
+        let foxKwh = cfg.foxCapKwh * (cfg.foxStartSoc / 100);
+        const foxMinKwh = cfg.foxCapKwh * (cfg.foxMinSoc / 100);
+        const foxMaxKwh = cfg.foxCapKwh * (cfg.foxMaxSoc / 100);
+        const foxEff = 0.95;
+        const foxMaxChargeKw = 12.0;
+
+        let ecoKwh = cfg.ecoCapKwh * (cfg.ecoStartSoc / 100);
+        const ecoMinKwh = cfg.ecoCapKwh * (cfg.ecoMinSoc / 100);
+        const ecoMaxKwh = cfg.ecoCapKwh * (cfg.ecoMaxSoc / 100);
+        const ecoEff = 0.95;
+
         const byDate = {};
         const dateOrder = [];
 
@@ -1641,142 +1638,125 @@
           const minTot = (iconV && ecmwfV) ? Math.min(iconV.total, ecmwfV.total) : activeV.total;
           const maxTot = (iconV && ecmwfV) ? Math.max(iconV.total, ecmwfV.total) : activeV.total;
 
-          const tVal = tempArr[i];
-          const cVal = cloudArr[i];
-          const wVal = wmoArr[i];
+          const pLoad = cfg.houseLoadKwh * (H0_PROFILE[hour] || 0.04);
+          const pRoof = activeV.so + activeV.nw;
+          const pPergola = activeV.perg;
+
+          // --- 1. EcoFlow STREAM Ultra (5 kWh, 800 W AC limit, Min/Max SoC) ---
+          const efDirectToHouse = Math.min(pPergola, cfg.ecoLimitKw, pLoad);
+          const efExcessPv = Math.max(0, pPergola - efDirectToHouse);
+          let efChargeDc = 0;
+          let efClip = 0;
+          if (efExcessPv > 0 && cfg.ecoCapKwh > 0) {
+            const room = Math.max(0, ecoMaxKwh - ecoKwh);
+            efChargeDc = Math.min(efExcessPv, room / ecoEff);
+            ecoKwh += efChargeDc * ecoEff;
+            efClip = Math.max(0, efExcessPv - efChargeDc);
+          } else {
+            efClip = efExcessPv;
+          }
+
+          // Direct house coverage from roof + direct EcoFlow
+          let remLoad = Math.max(0, pLoad - pRoof - efDirectToHouse);
+
+          // Discharge EcoFlow up to remaining 800 W limit, strictly down to ecoMinKwh
+          let efDischargeAc = 0;
+          if (remLoad > 0 && ecoKwh > ecoMinKwh) {
+            const maxOut = Math.max(0, cfg.ecoLimitKw - efDirectToHouse);
+            const avail = (ecoKwh - ecoMinKwh) * ecoEff;
+            efDischargeAc = Math.min(remLoad, maxOut, avail);
+            ecoKwh -= efDischargeAc / ecoEff;
+            remLoad -= efDischargeAc;
+          }
+
+          // --- 2. Fox ESS H3-Pro-25.0 (24 kWh, Min/Max SoC) ---
+          const roofSurplusAfterLoad = Math.max(0, pRoof - Math.max(0, pLoad - efDirectToHouse));
+          let foxCharge = 0;
+          let freeSurplus = 0;
+          if (roofSurplusAfterLoad > 0) {
+            if (cfg.foxCapKwh > 0 && foxKwh < foxMaxKwh) {
+              const room = Math.max(0, foxMaxKwh - foxKwh);
+              foxCharge = Math.min(roofSurplusAfterLoad, foxMaxChargeKw, room / foxEff);
+              foxKwh += foxCharge * foxEff;
+              freeSurplus = Math.max(0, roofSurplusAfterLoad - foxCharge);
+            } else {
+              freeSurplus = roofSurplusAfterLoad;
+            }
+          }
+
+          let foxDischarge = 0;
+          if (remLoad > 0 && foxKwh > foxMinKwh) {
+            const avail = (foxKwh - foxMinKwh) * foxEff;
+            foxDischarge = Math.min(remLoad, avail);
+            foxKwh -= foxDischarge / foxEff;
+            remLoad -= foxDischarge;
+          }
+
+          const gridImport = Math.max(0, remLoad);
+          const foxSoc = cfg.foxCapKwh > 0 ? Math.min(100, Math.max(0, (foxKwh / cfg.foxCapKwh) * 100)) : 0;
+          const ecoSoc = cfg.ecoCapKwh > 0 ? Math.min(100, Math.max(0, (ecoKwh / cfg.ecoCapKwh) * 100)) : 0;
+          const pergUsable = efDirectToHouse + efChargeDc;
+          const totalKw = pRoof + pergUsable;
 
           byDate[dateStr].push({
             hour: hour,
             so: activeV.so,
             nw: activeV.nw,
-            pergRaw: activeV.perg,
+            pergUsable: pergUsable,
+            totalKw: totalKw,
             minTot: minTot,
             maxTot: maxTot,
             iconTot: iconV ? iconV.total : activeV.total,
             ecmwfTot: ecmwfV ? ecmwfV.total : activeV.total,
-            temp: Number.isFinite(tVal) ? tVal : null,
-            cloud: Number.isFinite(cVal) ? cVal : 0,
-            wmo: Number.isFinite(wVal) ? wVal : 0
+            houseLoad: pLoad,
+            foxSoc: foxSoc,
+            ecoSoc: ecoSoc,
+            surplus: freeSurplus,
+            gridImport: gridImport,
+            ecoClip: efClip,
+            temp: Number.isFinite(tempArr[i]) ? tempArr[i] : null,
+            cloud: Number.isFinite(cloudArr[i]) ? cloudArr[i] : 0,
+            wmo: Number.isFinite(wmoArr[i]) ? wmoArr[i] : 0
           });
         }
 
-        // Simulate each day
+        // Aggregate daily summaries
         state.days = dateOrder.slice(0, 7).map(function (dateStr, dIdx) {
           const hours = byDate[dateStr];
-          let foxKwh = cfg.foxCapKwh * (cfg.foxStartSoc / 100);
-          const foxMin = cfg.foxCapKwh * 0.10;
-          const foxEff = 0.93;
-
-          let ecoKwh = cfg.ecoCapKwh * (cfg.ecoStartSoc / 100);
-          const ecoMin = cfg.ecoCapKwh * 0.10;
-          const ecoEff = 0.92;
-
-          let totalKwh = 0, soKwh = 0, nwKwh = 0, pergUsableKwh = 0;
+          let totalKwh = 0, soKwh = 0, nwKwh = 0, pergKwh = 0;
           let minKwh = 0, maxKwh = 0, iconKwh = 0, ecmwfKwh = 0;
-          let ecoClipKwh = 0, surplusKwh = 0, houseTotal = 0, houseCovered = 0;
+          let surplusKwh = 0, gridImportKwh = 0, ecoClipKwh = 0, houseTotal = 0;
           let peakKw = 0, peakHour = 12;
-          let foxMaxSoc = cfg.foxStartSoc, foxFullHour = null;
-          let ecoMaxSoc = cfg.ecoStartSoc, ecoFullHour = null;
+          let foxPeakSoc = 0, foxFullHour = null;
+          let ecoPeakSoc = 0, ecoFullHour = null;
           let cloudSum = 0, cloudCnt = 0;
           let hMinT = Infinity, hMaxT = -Infinity;
 
           hours.forEach(function (h) {
-            if (Number.isFinite(h.temp)) {
-              if (h.temp < hMinT) hMinT = h.temp;
-              if (h.temp > hMaxT) hMaxT = h.temp;
-            }
-            if (h.hour >= 8 && h.hour <= 18) {
-              cloudSum += h.cloud;
-              cloudCnt++;
-            }
-
-            const houseLoad = cfg.houseLoadKwh * (H0_PROFILE[h.hour] || 0.04);
-            houseTotal += houseLoad;
-
-            // --- EcoFlow STREAM Ultra (800 W AC limit + 5 kWh battery) ---
-            const ecoDirect = Math.min(h.pergRaw, cfg.ecoLimitKw);
-            const ecoExcess = Math.max(0, h.pergRaw - ecoDirect);
-            let ecoCharge = 0;
-            let ecoClip = 0;
-            let ecoDischarge = 0;
-
-            if (ecoExcess > 0 && cfg.ecoCapKwh > 0) {
-              const room = Math.max(0, cfg.ecoCapKwh - ecoKwh);
-              ecoCharge = Math.min(ecoExcess, room / ecoEff);
-              ecoKwh += ecoCharge * ecoEff;
-              ecoClip = Math.max(0, ecoExcess - ecoCharge);
-            } else {
-              ecoClip = ecoExcess;
-            }
-
-            // Discharge EcoFlow to house when Pergola < 800 W and house needs power
-            if (ecoDirect < cfg.ecoLimitKw && ecoKwh > ecoMin) {
-              const remHouse = Math.max(0, houseLoad - (h.so + h.nw) - ecoDirect);
-              const maxOut = Math.min(cfg.ecoLimitKw - ecoDirect, remHouse);
-              const avail = (ecoKwh - ecoMin) * ecoEff;
-              ecoDischarge = Math.min(maxOut, avail);
-              ecoKwh -= ecoDischarge / ecoEff;
-            }
-
-            const ecoAcTotal = ecoDirect + ecoDischarge;
-            const pergUsable = ecoDirect + ecoCharge;
-            ecoClipKwh += ecoClip;
-
-            // --- Fox ESS (24 kWh battery) ---
-            const acPv = h.so + h.nw + ecoAcTotal;
-            const net = acPv - houseLoad;
-            let freeSurplus = 0;
-
-            if (net >= 0) {
-              houseCovered += houseLoad;
-              if (cfg.foxCapKwh > 0) {
-                const room = Math.max(0, cfg.foxCapKwh - foxKwh);
-                const ch = Math.min(net, room / foxEff);
-                foxKwh += ch * foxEff;
-                freeSurplus = Math.max(0, net - ch);
-              } else {
-                freeSurplus = net;
-              }
-            } else {
-              const def = -net;
-              const avail = Math.max(0, (foxKwh - foxMin) * foxEff);
-              const dis = Math.min(def, avail);
-              foxKwh -= dis / foxEff;
-              houseCovered += Math.min(houseLoad, acPv + dis);
-            }
-
-            const foxSoc = cfg.foxCapKwh > 0 ? Math.min(100, Math.max(0, (foxKwh / cfg.foxCapKwh) * 100)) : 0;
-            const ecoSoc = cfg.ecoCapKwh > 0 ? Math.min(100, Math.max(0, (ecoKwh / cfg.ecoCapKwh) * 100)) : 0;
-
-            if (foxSoc > foxMaxSoc) foxMaxSoc = foxSoc;
-            if (foxSoc >= 99.5 && foxFullHour === null) foxFullHour = h.hour;
-            if (ecoSoc > ecoMaxSoc) ecoMaxSoc = ecoSoc;
-            if (ecoSoc >= 99.5 && ecoFullHour === null) ecoFullHour = h.hour;
-
-            const totalKw = h.so + h.nw + pergUsable;
-            if (totalKw > peakKw) {
-              peakKw = totalKw;
-              peakHour = h.hour;
-            }
-
+            totalKwh += h.totalKw;
             soKwh += h.so;
             nwKwh += h.nw;
-            pergUsableKwh += pergUsable;
-            totalKwh += totalKw;
+            pergKwh += h.pergUsable;
             minKwh += h.minTot;
             maxKwh += h.maxTot;
             iconKwh += h.iconTot;
             ecmwfKwh += h.ecmwfTot;
-            surplusKwh += freeSurplus;
+            surplusKwh += h.surplus;
+            gridImportKwh += h.gridImport;
+            ecoClipKwh += h.ecoClip;
+            houseTotal += h.houseLoad;
 
-            h.houseLoad = houseLoad;
-            h.pergUsable = pergUsable;
-            h.ecoDirect = ecoDirect;
-            h.ecoClip = ecoClip;
-            h.totalKw = totalKw;
-            h.foxSoc = foxSoc;
-            h.ecoSoc = ecoSoc;
-            h.surplus = freeSurplus;
+            if (h.totalKw > peakKw) { peakKw = h.totalKw; peakHour = h.hour; }
+            if (h.foxSoc > foxPeakSoc) foxPeakSoc = h.foxSoc;
+            if (h.foxSoc >= cfg.foxMaxSoc - 0.5 && foxFullHour === null) foxFullHour = h.hour;
+            if (h.ecoSoc > ecoPeakSoc) ecoPeakSoc = h.ecoSoc;
+            if (h.ecoSoc >= cfg.ecoMaxSoc - 0.5 && ecoFullHour === null) ecoFullHour = h.hour;
+
+            if (Number.isFinite(h.temp)) {
+              if (h.temp < hMinT) hMinT = h.temp;
+              if (h.temp > hMaxT) hMaxT = h.temp;
+            }
+            if (h.hour >= 8 && h.hour <= 18) { cloudSum += h.cloud; cloudCnt++; }
           });
 
           // Best contiguous Wallbox window
@@ -1786,16 +1766,12 @@
               if (curStart === -1) curStart = h.hour;
               curLen++;
               if (curLen > bestLen) { bestLen = curLen; bestStart = curStart; }
-            } else {
-              curStart = -1;
-              curLen = 0;
-            }
+            } else { curStart = -1; curLen = 0; }
           });
           const wbWindow = bestLen > 0
             ? String(bestStart).padStart(2, '0') + ':00 – ' + String(bestStart + bestLen).padStart(2, '0') + ':00 Uhr (' + bestLen + ' h)'
-            : 'Kein Fenster > ' + fmt(cfg.wallboxKw, 1) + ' kW';
+            : 'Kein Fenster ≥ ' + fmt(cfg.wallboxKw, 1) + ' kW';
 
-          // TEMPERATURE FIX: Primary Open-Meteo daily min/max, fallback to finite hourly min/max, never 99/-99
           const dMin = Number.isFinite(dailyMinArr[dIdx]) ? dailyMinArr[dIdx] : (Number.isFinite(hMinT) ? hMinT : null);
           const dMax = Number.isFinite(dailyMaxArr[dIdx]) ? dailyMaxArr[dIdx] : (Number.isFinite(hMaxT) ? hMaxT : null);
           const midday = hours.find(function (x) { return x.hour === 13; }) || hours[12] || hours[0];
@@ -1807,20 +1783,23 @@
             totalKwh: totalKwh,
             soKwh: soKwh,
             nwKwh: nwKwh,
-            pergKwh: pergUsableKwh,
+            pergKwh: pergKwh,
             minKwh: minKwh,
             maxKwh: maxKwh,
             iconKwh: iconKwh,
             ecmwfKwh: ecmwfKwh,
-            ecoClipKwh: ecoClipKwh,
             surplusKwh: surplusKwh,
-            autarkyPct: houseTotal > 0 ? Math.min(100, (houseCovered / houseTotal) * 100) : 0,
+            gridImportKwh: gridImportKwh,
+            ecoClipKwh: ecoClipKwh,
+            autarkyPct: houseTotal > 0 ? Math.max(0, Math.min(100, ((houseTotal - gridImportKwh) / houseTotal) * 100)) : 0,
             peakKw: peakKw,
             peakHour: peakHour,
-            foxMaxSoc: foxMaxSoc,
+            foxPeakSoc: foxPeakSoc,
             foxFullHour: foxFullHour,
-            ecoMaxSoc: ecoMaxSoc,
+            foxEndSoc: hours[hours.length - 1] ? hours[hours.length - 1].foxSoc : 0,
+            ecoPeakSoc: ecoPeakSoc,
             ecoFullHour: ecoFullHour,
+            ecoEndSoc: hours[hours.length - 1] ? hours[hours.length - 1].ecoSoc : 0,
             wbWindow: wbWindow,
             tempMin: dMin,
             tempMax: dMax,
@@ -1893,40 +1872,53 @@
       function renderKpis() {
         const d = state.days[state.selectedDay];
         if (!d) return;
+        const cfg = state.cfg;
         const lbl = dayLabel(d, state.selectedDay);
 
         document.getElementById('kpiDayBadge').textContent = lbl;
         document.getElementById('tableDayLabel').textContent = '• ' + lbl;
         document.getElementById('kpiTotalKwh').textContent = fmt(d.totalKwh, 1);
-        document.getElementById('kpiSpan').textContent = 'Spanne (ICON/ECMWF): ' + fmt(d.minKwh, 1) + ' – ' + fmt(d.maxKwh, 1) + ' kWh';
-        document.getElementById('kpiSo').textContent = fmt(d.soKwh, 1) + ' kWh';
-        document.getElementById('kpiNw').textContent = fmt(d.nwKwh, 1) + ' kWh';
-        document.getElementById('kpiPerg').textContent = fmt(d.pergKwh, 1) + ' kWh';
+        document.getElementById('kpiSpan').textContent = 'Spanne: ' + fmt(d.minKwh, 1) + ' – ' + fmt(d.maxKwh, 1) + ' kWh';
+        document.getElementById('kpiSo').textContent = fmt(d.soKwh, 1);
+        document.getElementById('kpiNw').textContent = fmt(d.nwKwh, 1);
+        document.getElementById('kpiPerg').textContent = fmt(d.pergKwh, 1);
 
         document.getElementById('kpiEmoji').textContent = wmoEmoji(d.wmo);
         document.getElementById('kpiPeakKw').textContent = fmt(d.peakKw, 1);
         document.getElementById('kpiPeakTime').textContent = 'Peak um ' + String(d.peakHour).padStart(2, '0') + ':00 Uhr';
-        document.getElementById('kpiCloud').textContent = Math.round(d.cloudAvg) + ' %';
+        document.getElementById('kpiCloud').textContent = Math.round(d.cloudAvg) + '%';
         document.getElementById('kpiTemp').textContent = fmtTempPair(d.tempMin, d.tempMax, true);
 
-        const foxTxt = d.foxFullHour !== null ? 'Voll um ' + String(d.foxFullHour).padStart(2, '0') + ':00' : 'Max ' + Math.round(d.foxMaxSoc) + ' %';
-        const ecoTxt = d.ecoFullHour !== null ? 'Voll um ' + String(d.ecoFullHour).padStart(2, '0') + ':00' : 'Max ' + Math.round(d.ecoMaxSoc) + ' %';
-        document.getElementById('kpiFoxText').textContent = foxTxt;
-        document.getElementById('kpiFoxBar').style.width = Math.round(d.foxMaxSoc) + '%';
-        document.getElementById('kpiEcoText').textContent = ecoTxt;
-        document.getElementById('kpiEcoBar').style.width = Math.round(d.ecoMaxSoc) + '%';
-        document.getElementById('kpiEcoClip').textContent = d.ecoClipKwh > 0.05
-          ? '⚠️ EcoFlow-Abregelung: ' + fmt(d.ecoClipKwh, 2) + ' kWh'
-          : '✓ Keine EcoFlow-Abregelung';
+        const foxUsable = cfg.foxCapKwh * (cfg.foxMaxSoc - cfg.foxMinSoc) / 100;
+        document.getElementById('kpiFoxLimits').textContent = cfg.foxMinSoc + '–' + cfg.foxMaxSoc + '%';
+        document.getElementById('kpiFoxPeak').textContent = Math.round(d.foxPeakSoc);
+        document.getElementById('kpiFoxSub').textContent = d.foxFullHour !== null
+          ? 'Max-Limit um ' + String(d.foxFullHour).padStart(2, '0') + ':00 (' + fmt(foxUsable, 1) + ' kWh)'
+          : 'Ende: ' + Math.round(d.foxEndSoc) + '% • Hub ' + fmt(foxUsable, 1) + ' kWh';
+        document.getElementById('kpiFoxBar').style.width = Math.round(d.foxPeakSoc) + '%';
+        document.getElementById('kpiGridImport').innerHTML = d.gridImportKwh > 0.05
+          ? 'Netzbezug: <strong class="text-red">' + fmt(d.gridImportKwh, 1) + ' kWh</strong>'
+          : '✓ Kein Netzbezug nötig';
 
-        document.getElementById('kpiWbBadge').textContent = '≥ ' + fmt(state.cfg.wallboxKw, 1) + ' kW';
+        const ecoUsable = cfg.ecoCapKwh * (cfg.ecoMaxSoc - cfg.ecoMinSoc) / 100;
+        document.getElementById('kpiEcoLimits').textContent = cfg.ecoMinSoc + '–' + cfg.ecoMaxSoc + '%';
+        document.getElementById('kpiEcoPeak').textContent = Math.round(d.ecoPeakSoc);
+        document.getElementById('kpiEcoSub').textContent = d.ecoFullHour !== null
+          ? 'Max-Limit um ' + String(d.ecoFullHour).padStart(2, '0') + ':00 (' + fmt(ecoUsable, 1) + ' kWh)'
+          : 'Ende: ' + Math.round(d.ecoEndSoc) + '% • Hub ' + fmt(ecoUsable, 1) + ' kWh';
+        document.getElementById('kpiEcoBar').style.width = Math.round(d.ecoPeakSoc) + '%';
+        document.getElementById('kpiEcoClip').innerHTML = d.ecoClipKwh > 0.05
+          ? 'Abregelung: <strong class="text-red">' + fmt(d.ecoClipKwh, 2) + ' kWh</strong>'
+          : '✓ Keine Abregelung';
+
+        document.getElementById('kpiWbBadge').textContent = '≥ ' + fmt(cfg.wallboxKw, 1) + ' kW';
         document.getElementById('kpiSurplus').textContent = fmt(d.surplusKwh, 1);
         document.getElementById('kpiWbWindow').textContent = d.wbWindow;
         document.getElementById('kpiAutarky').textContent = Math.round(d.autarkyPct) + ' %';
       }
 
       /* =======================================================================
-         INTERACTIVE INLINE SVG CHART 1: HOURLY PV
+         INLINE SVG CHART 1: HOURLY PV + HOUSE LOAD + WALLBOX
          ======================================================================= */
       function renderPvChart() {
         const d = state.days[state.selectedDay];
@@ -1938,11 +1930,7 @@
         const plotH = H - pad.top - pad.bottom;
 
         const hours = d.hours.filter(function (h) { return h.hour >= 5 && h.hour <= 22; });
-        const maxVal = Math.max(
-          4,
-          state.cfg.wallboxKw * 1.05,
-          ...hours.map(function (h) { return Math.max(h.totalKw, h.maxTot); })
-        );
+        const maxVal = Math.max(4, state.cfg.wallboxKw * 1.05, ...hours.map(function (h) { return Math.max(h.totalKw, h.maxTot, h.houseLoad); }));
         const maxY = Math.ceil(maxVal * 1.12);
 
         const xOf = function (hr) { return pad.left + ((hr - 5) / 17) * plotW; };
@@ -1959,7 +1947,15 @@
           grid += '<text x="' + xOf(hr) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" fill="var(--text-muted)">' + String(hr).padStart(2, '0') + 'h</text>';
         }
 
-        // ICON/ECMWF uncertainty band
+        // Highlight Wallbox hours
+        let wbZones = '';
+        const stepW = plotW / 17;
+        hours.forEach(function (h) {
+          if (h.surplus >= state.cfg.wallboxKw) {
+            wbZones += '<rect x="' + (xOf(h.hour) - stepW / 2) + '" y="' + pad.top + '" width="' + stepW + '" height="' + plotH + '" fill="#10b981" fill-opacity="0.10"/>';
+          }
+        });
+
         let band = '';
         if (state.cfg.model === 'mix') {
           const topPts = hours.map(function (h) { return xOf(h.hour) + ',' + yOf(h.maxTot); }).join(' ');
@@ -1971,32 +1967,34 @@
           const top = vals.map(function (v, idx) { return xOf(hours[idx].hour) + ',' + yOf(v); }).join(' ');
           const base = xOf(hours[hours.length - 1].hour) + ',' + yOf(0) + ' ' + xOf(hours[0].hour) + ',' + yOf(0);
           return '<polygon points="' + top + ' ' + base + '" fill="' + color + '" fill-opacity="' + op + '"/>' +
-                 '<polyline points="' + top + '" fill="none" stroke="' + color + '" stroke-width="2"/>';
+                 '<polyline points="' + top + '" fill="none" stroke="' + color + '" stroke-width="1.8"/>';
         };
 
-        const soArea = makeArea(hours.map(function (h) { return h.so; }), '#f59e0b', 0.22);
-        const nwArea = makeArea(hours.map(function (h) { return h.nw; }), '#38bdf8', 0.18);
-        const pergArea = makeArea(hours.map(function (h) { return h.pergUsable; }), '#10b981', 0.20);
+        const soArea = makeArea(hours.map(function (h) { return h.so; }), '#f59e0b', 0.20);
+        const nwArea = makeArea(hours.map(function (h) { return h.nw; }), '#38bdf8', 0.16);
+        const pergArea = makeArea(hours.map(function (h) { return h.pergUsable; }), '#10b981', 0.18);
         const totPts = hours.map(function (h) { return xOf(h.hour) + ',' + yOf(h.totalKw); }).join(' ');
-        const totLine = '<polyline points="' + totPts + '" fill="none" stroke="var(--chart-total)" stroke-width="2.6" stroke-linecap="round"/>';
+        const loadPts = hours.map(function (h) { return xOf(h.hour) + ',' + yOf(h.houseLoad); }).join(' ');
 
-        // Wallbox threshold line
         const wbY = yOf(state.cfg.wallboxKw);
         const wbLine =
-          '<line x1="' + pad.left + '" y1="' + wbY + '" x2="' + (W - pad.right) + '" y2="' + wbY + '" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5 4"/>' +
+          '<line x1="' + pad.left + '" y1="' + wbY + '" x2="' + (W - pad.right) + '" y2="' + wbY + '" stroke="#10b981" stroke-width="1.4" stroke-dasharray="5 4"/>' +
           '<text x="' + (W - pad.right - 2) + '" y="' + (wbY - 4) + '" text-anchor="end" font-size="9" font-weight="700" fill="#10b981">Wallbox ' + fmt(state.cfg.wallboxKw, 1) + ' kW</text>';
 
-        svg.innerHTML = grid + band + soArea + nwArea + pergArea + totLine + wbLine +
+        svg.innerHTML =
+          grid + wbZones + band + soArea + nwArea + pergArea +
+          '<polyline points="' + loadPts + '" fill="none" stroke="var(--purple)" stroke-width="1.6" stroke-dasharray="2 3"/>' +
+          '<polyline points="' + totPts + '" fill="none" stroke="var(--chart-total)" stroke-width="2.5" stroke-linecap="round"/>' +
+          wbLine +
           '<line id="pvHoverLine" x1="0" y1="' + pad.top + '" x2="0" y2="' + (pad.top + plotH) + '" stroke="var(--amber)" stroke-width="1.2" stroke-dasharray="3 2" visibility="hidden"/>';
 
         const tooltip = document.getElementById('pvTooltip');
         const hoverLine = document.getElementById('pvHoverLine');
 
-        function handlePointer(clientX) {
+        function onMove(clientX) {
           const rect = svg.getBoundingClientRect();
           const relX = ((clientX - rect.left) / rect.width) * W;
-          const hrFloat = 5 + ((relX - pad.left) / plotW) * 17;
-          const hr = Math.max(5, Math.min(22, Math.round(hrFloat)));
+          const hr = Math.max(5, Math.min(22, Math.round(5 + ((relX - pad.left) / plotW) * 17)));
           const h = hours.find(function (x) { return x.hour === hr; });
           if (!h) return;
 
@@ -2010,31 +2008,29 @@
             '<div class="tt-row"><span style="color:#fbbf24">Dach SO</span><strong>' + fmt(h.so, 2) + ' kW</strong></div>' +
             '<div class="tt-row"><span style="color:#38bdf8">Dach NW</span><strong>' + fmt(h.nw, 2) + ' kW</strong></div>' +
             '<div class="tt-row"><span style="color:#34d399">Pergola</span><strong>' + fmt(h.pergUsable, 2) + ' kW</strong></div>' +
-            '<div class="tt-row" style="margin-top:4px; padding-top:4px; border-top:1px solid rgba(148,163,184,0.2)"><span>Gesamt</span><strong>' + fmt(h.totalKw, 2) + ' kW</strong></div>' +
-            '<div class="tt-row" style="color:#94a3b8"><span>Überschuss</span><span>' + fmt(h.surplus, 2) + ' kW</span></div>';
+            '<div class="tt-row" style="margin-top:4px; padding-top:4px; border-top:1px solid rgba(148,163,184,0.2)"><span>Gesamt PV</span><strong>' + fmt(h.totalKw, 2) + ' kW</strong></div>' +
+            '<div class="tt-row" style="color:#c4b5fd"><span>Hauslast</span><span>' + fmt(h.houseLoad, 2) + ' kW</span></div>' +
+            '<div class="tt-row" style="color:#34d399"><span>Überschuss</span><span>' + fmt(h.surplus, 2) + ' kW</span></div>';
 
           tooltip.classList.add('visible');
           const pxX = (cx / W) * rect.width;
-          const left = pxX > rect.width * 0.55 ? Math.max(4, pxX - 188) : Math.min(rect.width - 185, pxX + 10);
-          tooltip.style.left = left + 'px';
+          tooltip.style.left = (pxX > rect.width * 0.55 ? Math.max(4, pxX - 196) : Math.min(rect.width - 192, pxX + 10)) + 'px';
           tooltip.style.top = '8px';
         }
 
-        svg.onmousemove = function (e) { handlePointer(e.clientX); };
-        svg.ontouchstart = function (e) { if (e.touches[0]) handlePointer(e.touches[0].clientX); };
-        svg.ontouchmove = function (e) { if (e.touches[0]) handlePointer(e.touches[0].clientX); };
-        svg.onmouseleave = function () {
-          tooltip.classList.remove('visible');
-          hoverLine.setAttribute('visibility', 'hidden');
-        };
+        svg.onmousemove = function (e) { onMove(e.clientX); };
+        svg.ontouchstart = function (e) { if (e.touches[0]) onMove(e.touches[0].clientX); };
+        svg.ontouchmove = function (e) { if (e.touches[0]) onMove(e.touches[0].clientX); };
+        svg.onmouseleave = function () { tooltip.classList.remove('visible'); hoverLine.setAttribute('visibility', 'hidden'); };
       }
 
       /* =======================================================================
-         INTERACTIVE INLINE SVG CHART 2: HOURLY BATTERY SOC
+         INLINE SVG CHART 2: HOURLY BATTERY SOC WITH MIN/MAX LIMIT ZONES
          ======================================================================= */
       function renderBatChart() {
         const d = state.days[state.selectedDay];
         if (!d) return;
+        const cfg = state.cfg;
         const svg = document.getElementById('batSvg');
         const W = 460, H = 260;
         const pad = { top: 16, right: 14, bottom: 28, left: 38 };
@@ -2055,11 +2051,45 @@
           grid += '<text x="' + xOf(hr) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10" fill="var(--text-muted)">' + String(hr).padStart(2, '0') + 'h</text>';
         }
 
+        // Shaded lock zones below Min-SoC and above Max-SoC
+        const foxMinY = yOf(cfg.foxMinSoc);
+        const foxMaxY = yOf(cfg.foxMaxSoc);
+        const ecoMinY = yOf(cfg.ecoMinSoc);
+        const ecoMaxY = yOf(cfg.ecoMaxSoc);
+
+        let zones = '';
+        // Fox Min reserve zone
+        if (cfg.foxMinSoc > 0) {
+          zones += '<rect x="' + pad.left + '" y="' + foxMinY + '" width="' + plotW + '" height="' + (yOf(0) - foxMinY) + '" fill="#f59e0b" fill-opacity="0.08"/>';
+        }
+        // Eco Min reserve zone
+        if (cfg.ecoMinSoc > 0) {
+          zones += '<rect x="' + pad.left + '" y="' + ecoMinY + '" width="' + plotW + '" height="' + (yOf(0) - ecoMinY) + '" fill="#10b981" fill-opacity="0.07"/>';
+        }
+        // Fox Max lock zone
+        if (cfg.foxMaxSoc < 100) {
+          zones += '<rect x="' + pad.left + '" y="' + yOf(100) + '" width="' + plotW + '" height="' + (foxMaxY - yOf(100)) + '" fill="#f59e0b" fill-opacity="0.08"/>';
+        }
+        // Eco Max lock zone
+        if (cfg.ecoMaxSoc < 100) {
+          zones += '<rect x="' + pad.left + '" y="' + yOf(100) + '" width="' + plotW + '" height="' + (ecoMaxY - yOf(100)) + '" fill="#10b981" fill-opacity="0.08"/>';
+        }
+
+        // Dashed Limit Lines + Labels
+        const limitLines =
+          '<line x1="' + pad.left + '" y1="' + foxMinY + '" x2="' + (W - pad.right) + '" y2="' + foxMinY + '" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.85"/>' +
+          '<text x="' + (pad.left + 4) + '" y="' + (foxMinY - 3) + '" font-size="8.5" font-weight="700" fill="#f59e0b">Fox Min ' + cfg.foxMinSoc + '%</text>' +
+          '<line x1="' + pad.left + '" y1="' + foxMaxY + '" x2="' + (W - pad.right) + '" y2="' + foxMaxY + '" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.85"/>' +
+          '<line x1="' + pad.left + '" y1="' + ecoMinY + '" x2="' + (W - pad.right) + '" y2="' + ecoMinY + '" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.85"/>' +
+          '<text x="' + (W - pad.right - 2) + '" y="' + (ecoMinY - 3) + '" text-anchor="end" font-size="8.5" font-weight="700" fill="#10b981">Eco Min ' + cfg.ecoMinSoc + '%</text>' +
+          '<line x1="' + pad.left + '" y1="' + ecoMaxY + '" x2="' + (W - pad.right) + '" y2="' + ecoMaxY + '" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.85"/>' +
+          (cfg.ecoMaxSoc < 100 ? '<text x="' + (W - pad.right - 2) + '" y="' + (ecoMaxY + 10) + '" text-anchor="end" font-size="8.5" font-weight="700" fill="#10b981">Eco Max ' + cfg.ecoMaxSoc + '%</text>' : '');
+
         const foxPts = hours.map(function (h) { return xOf(h.hour) + ',' + yOf(h.foxSoc); }).join(' ');
         const ecoPts = hours.map(function (h) { return xOf(h.hour) + ',' + yOf(h.ecoSoc); }).join(' ');
 
         svg.innerHTML =
-          grid +
+          grid + zones + limitLines +
           '<polyline points="' + foxPts + '" fill="none" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round"/>' +
           '<polyline points="' + ecoPts + '" fill="none" stroke="#10b981" stroke-width="2.4" stroke-linecap="round"/>' +
           '<line id="batHoverLine" x1="0" y1="' + pad.top + '" x2="0" y2="' + (pad.top + plotH) + '" stroke="var(--amber)" stroke-width="1.2" stroke-dasharray="3 2" visibility="hidden"/>';
@@ -2067,7 +2097,7 @@
         const tooltip = document.getElementById('batTooltip');
         const hoverLine = document.getElementById('batHoverLine');
 
-        function handlePointer(clientX) {
+        function onMove(clientX) {
           const rect = svg.getBoundingClientRect();
           const relX = ((clientX - rect.left) / rect.width) * W;
           const hr = Math.max(0, Math.min(23, Math.round(((relX - pad.left) / plotW) * 23)));
@@ -2081,24 +2111,22 @@
 
           tooltip.innerHTML =
             '<div class="tt-head"><span>' + String(h.hour).padStart(2, '0') + ':00 Uhr</span><span>Speicher</span></div>' +
-            '<div class="tt-row"><span style="color:#fbbf24">Fox ESS (24 kWh)</span><strong>' + Math.round(h.foxSoc) + ' %</strong></div>' +
-            '<div class="tt-row"><span style="color:#34d399">EcoFlow (5 kWh)</span><strong>' + Math.round(h.ecoSoc) + ' %</strong></div>' +
-            '<div class="tt-row" style="margin-top:4px; padding-top:4px; border-top:1px solid rgba(148,163,184,0.2)"><span>Überschuss</span><strong>' + fmt(h.surplus, 2) + ' kW</strong></div>';
+            '<div class="tt-row"><span style="color:#fbbf24">Fox ESS (' + cfg.foxMinSoc + '–' + cfg.foxMaxSoc + '%)</span><strong>' + Math.round(h.foxSoc) + ' %</strong></div>' +
+            '<div class="tt-row"><span style="color:#34d399">EcoFlow (' + cfg.ecoMinSoc + '–' + cfg.ecoMaxSoc + '%)</span><strong>' + Math.round(h.ecoSoc) + ' %</strong></div>' +
+            '<div class="tt-row" style="margin-top:4px; padding-top:4px; border-top:1px solid rgba(148,163,184,0.2)"><span>Überschuss</span><strong style="color:#34d399">' + fmt(h.surplus, 2) + ' kW</strong></div>' +
+            (h.gridImport > 0.01 ? '<div class="tt-row" style="color:#fb7185"><span>Netzbezug</span><strong>' + fmt(h.gridImport, 2) + ' kW</strong></div>' : '') +
+            (h.ecoClip > 0.01 ? '<div class="tt-row" style="color:#fb7185"><span>Eco Abregelung</span><strong>' + fmt(h.ecoClip, 2) + ' kW</strong></div>' : '');
 
           tooltip.classList.add('visible');
           const pxX = (cx / W) * rect.width;
-          const left = pxX > rect.width * 0.52 ? Math.max(4, pxX - 182) : Math.min(rect.width - 178, pxX + 10);
-          tooltip.style.left = left + 'px';
+          tooltip.style.left = (pxX > rect.width * 0.52 ? Math.max(4, pxX - 192) : Math.min(rect.width - 188, pxX + 10)) + 'px';
           tooltip.style.top = '8px';
         }
 
-        svg.onmousemove = function (e) { handlePointer(e.clientX); };
-        svg.ontouchstart = function (e) { if (e.touches[0]) handlePointer(e.touches[0].clientX); };
-        svg.ontouchmove = function (e) { if (e.touches[0]) handlePointer(e.touches[0].clientX); };
-        svg.onmouseleave = function () {
-          tooltip.classList.remove('visible');
-          hoverLine.setAttribute('visibility', 'hidden');
-        };
+        svg.onmousemove = function (e) { onMove(e.clientX); };
+        svg.ontouchstart = function (e) { if (e.touches[0]) onMove(e.touches[0].clientX); };
+        svg.ontouchmove = function (e) { if (e.touches[0]) onMove(e.touches[0].clientX); };
+        svg.onmouseleave = function () { tooltip.classList.remove('visible'); hoverLine.setAttribute('visibility', 'hidden'); };
       }
 
       /* =======================================================================
@@ -2108,8 +2136,17 @@
         const d = state.days[state.selectedDay];
         if (!d) return;
         const tbody = document.getElementById('hourlyTbody');
-        const rows = d.hours.filter(function (h) { return h.hour >= 6 && h.hour <= 21; }).map(function (h) {
-          const surpClass = h.surplus >= state.cfg.wallboxKw ? 'text-green' : '';
+        tbody.innerHTML = d.hours.map(function (h) {
+          let netHtml = '<span style="color:var(--text-dim)">0,00</span>';
+          if (h.surplus > 0.01) {
+            netHtml = '<span class="text-green" style="font-weight:700">+' + fmt(h.surplus, 2) + '</span>';
+          } else if (h.gridImport > 0.01) {
+            netHtml = '<span class="text-red" style="font-weight:700">−' + fmt(h.gridImport, 2) + '</span>';
+          }
+          const clipHtml = h.ecoClip > 0.01
+            ? '<span class="text-red" style="font-weight:700">' + fmt(h.ecoClip, 2) + '</span>'
+            : '<span style="color:var(--text-dim)">–</span>';
+
           return (
             '<tr>' +
             '<td style="font-weight:700">' + String(h.hour).padStart(2, '0') + ':00</td>' +
@@ -2119,17 +2156,17 @@
             '<td class="text-blue">' + fmt(h.nw, 2) + '</td>' +
             '<td class="text-green">' + fmt(h.pergUsable, 2) + '</td>' +
             '<td style="font-weight:800">' + fmt(h.totalKw, 2) + '</td>' +
-            '<td>' + Math.round(h.foxSoc) + '%</td>' +
-            '<td>' + Math.round(h.ecoSoc) + '%</td>' +
-            '<td class="' + surpClass + '" style="font-weight:700">' + fmt(h.surplus, 2) + '</td>' +
+            '<td class="text-amber">' + Math.round(h.foxSoc) + '%</td>' +
+            '<td class="text-green">' + Math.round(h.ecoSoc) + '%</td>' +
+            '<td>' + netHtml + '</td>' +
+            '<td>' + clipHtml + '</td>' +
             '</tr>'
           );
         }).join('');
-        tbody.innerHTML = rows;
       }
 
       /* =======================================================================
-         CSV EXPORT (UTF-8 BOM, Excel DE or Standard)
+         CSV EXPORT (UTF-8 BOM, Excel DE or Standard, inkl. Min/Max Limits)
          ======================================================================= */
       function csvNum(val, dec) {
         if (!Number.isFinite(val)) return '';
@@ -2158,23 +2195,23 @@
 
       function exportHourly(scope) {
         if (!state.days.length) return;
+        const cfg = state.cfg;
         const list = scope === 'week' ? state.days : [state.days[state.selectedDay]];
-        const headers = ['Datum', 'Zeit', 'Temp_C', 'Wolken_%', 'SO_kW', 'NW_kW', 'Pergola_kW', 'Gesamt_kW', 'Fox_SoC_%', 'EcoFlow_SoC_%', 'Ueberschuss_kW'];
+        const headers = [
+          'Datum', 'Zeit', 'Temp_C', 'Wolken_%', 'SO_kW', 'NW_kW', 'Pergola_kW', 'Gesamt_kW',
+          'Hauslast_kW', 'Fox_SoC_%', 'Fox_Min_%', 'Fox_Max_%', 'EcoFlow_SoC_%', 'Eco_Min_%', 'Eco_Max_%',
+          'Ueberschuss_kW', 'Netzbezug_kW', 'EcoFlow_Abregelung_kW'
+        ];
         const rows = [];
         list.forEach(function (d) {
           d.hours.forEach(function (h) {
             rows.push([
-              d.dateStr,
-              String(h.hour).padStart(2, '0') + ':00',
-              csvNum(h.temp, 1),
-              csvNum(h.cloud, 0),
-              csvNum(h.so, 2),
-              csvNum(h.nw, 2),
-              csvNum(h.pergUsable, 2),
-              csvNum(h.totalKw, 2),
-              csvNum(h.foxSoc, 1),
-              csvNum(h.ecoSoc, 1),
-              csvNum(h.surplus, 2)
+              d.dateStr, String(h.hour).padStart(2, '0') + ':00',
+              csvNum(h.temp, 1), csvNum(h.cloud, 0),
+              csvNum(h.so, 2), csvNum(h.nw, 2), csvNum(h.pergUsable, 2), csvNum(h.totalKw, 2),
+              csvNum(h.houseLoad, 2), csvNum(h.foxSoc, 1), cfg.foxMinSoc, cfg.foxMaxSoc,
+              csvNum(h.ecoSoc, 1), cfg.ecoMinSoc, cfg.ecoMaxSoc,
+              csvNum(h.surplus, 2), csvNum(h.gridImport, 2), csvNum(h.ecoClip, 2)
             ]);
           });
         });
@@ -2184,22 +2221,20 @@
 
       function exportDaily() {
         if (!state.days.length) return;
-        const headers = ['Datum', 'Gesamt_kWh', 'SO_kWh', 'NW_kWh', 'Pergola_kWh', 'ICON_kWh', 'ECMWF_kWh', 'Peak_kW', 'Temp_Min_C', 'Temp_Max_C', 'Fox_Max_%', 'Eco_Max_%', 'Ueberschuss_kWh'];
+        const cfg = state.cfg;
+        const headers = [
+          'Datum', 'Gesamt_kWh', 'SO_kWh', 'NW_kWh', 'Pergola_kWh', 'ICON_kWh', 'ECMWF_kWh',
+          'Peak_kW', 'Temp_Min_C', 'Temp_Max_C', 'Fox_Peak_%', 'Fox_Limits_%',
+          'Eco_Peak_%', 'Eco_Limits_%', 'Ueberschuss_kWh', 'Netzbezug_kWh', 'Eco_Abregelung_kWh'
+        ];
         const rows = state.days.map(function (d) {
           return [
-            d.dateStr,
-            csvNum(d.totalKwh, 2),
-            csvNum(d.soKwh, 2),
-            csvNum(d.nwKwh, 2),
-            csvNum(d.pergKwh, 2),
-            csvNum(d.iconKwh, 2),
-            csvNum(d.ecmwfKwh, 2),
-            csvNum(d.peakKw, 2),
-            csvNum(d.tempMin, 1),
-            csvNum(d.tempMax, 1),
-            csvNum(d.foxMaxSoc, 1),
-            csvNum(d.ecoMaxSoc, 1),
-            csvNum(d.surplusKwh, 2)
+            d.dateStr, csvNum(d.totalKwh, 2), csvNum(d.soKwh, 2), csvNum(d.nwKwh, 2), csvNum(d.pergKwh, 2),
+            csvNum(d.iconKwh, 2), csvNum(d.ecmwfKwh, 2), csvNum(d.peakKw, 2),
+            csvNum(d.tempMin, 1), csvNum(d.tempMax, 1),
+            csvNum(d.foxPeakSoc, 1), cfg.foxMinSoc + '-' + cfg.foxMaxSoc,
+            csvNum(d.ecoPeakSoc, 1), cfg.ecoMinSoc + '-' + cfg.ecoMaxSoc,
+            csvNum(d.surplusKwh, 2), csvNum(d.gridImportKwh, 2), csvNum(d.ecoClipKwh, 2)
           ];
         });
         downloadCsv('solarprognose_' + state.days[0].dateStr + '_7tage_uebersicht.csv', headers, rows);
@@ -2215,8 +2250,12 @@
         document.getElementById('setLon').value = cfg.lon;
         document.getElementById('setFoxLimit').value = cfg.foxLimitKw;
         document.getElementById('setFoxCap').value = cfg.foxCapKwh;
+        document.getElementById('setFoxMin').value = cfg.foxMinSoc;
+        document.getElementById('setFoxMax').value = cfg.foxMaxSoc;
         document.getElementById('setEcoLimit').value = cfg.ecoLimitKw;
         document.getElementById('setEcoCap').value = cfg.ecoCapKwh;
+        document.getElementById('setEcoMin').value = cfg.ecoMinSoc;
+        document.getElementById('setEcoMax').value = cfg.ecoMaxSoc;
         document.getElementById('setPr').value = cfg.prPct;
         document.getElementById('setCalib').value = cfg.calibration;
         document.getElementById('setShadeMorningEnd').value = cfg.shadeMorningEnd;
@@ -2259,12 +2298,16 @@
       function saveSettingsFromModal() {
         const cfg = state.cfg;
         cfg.city = (document.getElementById('setCity').value || '').trim() || 'Gemmingen';
-        cfg.lat = parseFloat(document.getElementById('setLat').value) || 49.155;
-        cfg.lon = parseFloat(document.getElementById('setLon').value) || 8.985;
+        cfg.lat = parseFloat(document.getElementById('setLat').value) || 49.15;
+        cfg.lon = parseFloat(document.getElementById('setLon').value) || 8.98;
         cfg.foxLimitKw = parseFloat(document.getElementById('setFoxLimit').value) || 25.0;
         cfg.foxCapKwh = parseFloat(document.getElementById('setFoxCap').value) || 24.0;
+        cfg.foxMinSoc = parseFloat(document.getElementById('setFoxMin').value);
+        cfg.foxMaxSoc = parseFloat(document.getElementById('setFoxMax').value);
         cfg.ecoLimitKw = parseFloat(document.getElementById('setEcoLimit').value) || 0.8;
         cfg.ecoCapKwh = parseFloat(document.getElementById('setEcoCap').value) || 5.0;
+        cfg.ecoMinSoc = parseFloat(document.getElementById('setEcoMin').value);
+        cfg.ecoMaxSoc = parseFloat(document.getElementById('setEcoMax').value);
         cfg.prPct = parseFloat(document.getElementById('setPr').value) || 86;
         cfg.calibration = parseFloat(document.getElementById('setCalib').value) || 1.0;
         cfg.shadeMorningEnd = parseFloat(document.getElementById('setShadeMorningEnd').value) || 10.5;
@@ -2277,13 +2320,15 @@
           a.compass = (((parseFloat(document.getElementById('arrComp_' + i).value) || 0) % 360) + 360) % 360;
         });
 
+        clampLimits(cfg);
         saveConfig();
+        syncControls();
         closeSettings();
         fetchWeather(true);
       }
 
       /* =======================================================================
-         SYNC UI CONTROLS & BIND ALL EVENTS ON DOMContentLoaded
+         SYNC UI CONTROLS & EVENT BINDING
          ======================================================================= */
       function syncControls() {
         const cfg = state.cfg;
@@ -2300,17 +2345,70 @@
           b.classList.toggle('active', parseFloat(b.getAttribute('data-wb')) === cfg.wallboxKw);
         });
 
-        document.getElementById('slFoxSoc').value = cfg.foxStartSoc;
-        document.getElementById('valFoxSoc').textContent = cfg.foxStartSoc + ' %';
-        document.getElementById('slEcoSoc').value = cfg.ecoStartSoc;
-        document.getElementById('valEcoSoc').textContent = cfg.ecoStartSoc + ' %';
         document.getElementById('slHouseLoad').value = cfg.houseLoadKwh;
         document.getElementById('valHouseLoad').textContent = cfg.houseLoadKwh + ' kWh';
         document.getElementById('chkShading').checked = cfg.shadingActive;
+
+        // Battery Limits & SoC UI
+        const foxUsable = cfg.foxCapKwh * (cfg.foxMaxSoc - cfg.foxMinSoc) / 100;
+        const ecoUsable = cfg.ecoCapKwh * (cfg.ecoMaxSoc - cfg.ecoMinSoc) / 100;
+
+        document.getElementById('slFoxSoc').value = cfg.foxStartSoc;
+        document.getElementById('valFoxSoc').textContent = cfg.foxStartSoc + ' %';
+        document.getElementById('valFoxMin').textContent = cfg.foxMinSoc + ' %';
+        document.getElementById('valFoxMax').textContent = cfg.foxMaxSoc + ' %';
+        document.getElementById('foxUsableBadge').textContent = 'Nutzbar: ' + cfg.foxMinSoc + '%–' + cfg.foxMaxSoc + '% = ' + fmt(foxUsable, 1) + ' kWh';
+
+        document.getElementById('slEcoSoc').value = cfg.ecoStartSoc;
+        document.getElementById('valEcoSoc').textContent = cfg.ecoStartSoc + ' %';
+        document.getElementById('valEcoMin').textContent = cfg.ecoMinSoc + ' %';
+        document.getElementById('valEcoMax').textContent = cfg.ecoMaxSoc + ' %';
+        document.getElementById('ecoUsableBadge').textContent = 'Nutzbar: ' + cfg.ecoMinSoc + '%–' + cfg.ecoMaxSoc + '% = ' + fmt(ecoUsable, 1) + ' kWh';
+
+        document.getElementById('limitsSummary').textContent =
+          'Fox ESS: ' + cfg.foxMinSoc + '–' + cfg.foxMaxSoc + '% (' + fmt(foxUsable, 1) + ' kWh) • EcoFlow: ' +
+          cfg.ecoMinSoc + '–' + cfg.ecoMaxSoc + '% (' + fmt(ecoUsable, 1) + ' kWh)';
+
+        const lCard = document.getElementById('limitsCard');
+        lCard.classList.toggle('open', !!cfg.limitsOpen);
+        document.getElementById('btnToggleLimits').setAttribute('aria-expanded', String(!!cfg.limitsOpen));
       }
 
       document.addEventListener('DOMContentLoaded', function () {
         syncControls();
+
+        // Collapsible Limits Card
+        document.getElementById('btnToggleLimits').addEventListener('click', function () {
+          state.cfg.limitsOpen = !state.cfg.limitsOpen;
+          saveConfig();
+          syncControls();
+        });
+
+        // Stepper buttons for Min/Max SoC
+        document.querySelectorAll('.step-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const target = btn.getAttribute('data-step');
+            const delta = parseInt(btn.getAttribute('data-delta'), 10);
+            const cfg = state.cfg;
+            if (target === 'foxMin') {
+              cfg.foxMinSoc = Math.max(0, Math.min(95, cfg.foxMinSoc + delta));
+              if (cfg.foxMinSoc > cfg.foxMaxSoc - 5) cfg.foxMaxSoc = Math.min(100, cfg.foxMinSoc + 5);
+            } else if (target === 'foxMax') {
+              cfg.foxMaxSoc = Math.max(50, Math.min(100, cfg.foxMaxSoc + delta));
+              if (cfg.foxMaxSoc < cfg.foxMinSoc + 5) cfg.foxMinSoc = Math.max(0, cfg.foxMaxSoc - 5);
+            } else if (target === 'ecoMin') {
+              cfg.ecoMinSoc = Math.max(0, Math.min(95, cfg.ecoMinSoc + delta));
+              if (cfg.ecoMinSoc > cfg.ecoMaxSoc - 5) cfg.ecoMaxSoc = Math.min(100, cfg.ecoMinSoc + 5);
+            } else if (target === 'ecoMax') {
+              cfg.ecoMaxSoc = Math.max(50, Math.min(100, cfg.ecoMaxSoc + delta));
+              if (cfg.ecoMaxSoc < cfg.ecoMinSoc + 5) cfg.ecoMinSoc = Math.max(0, cfg.ecoMaxSoc - 5);
+            }
+            clampLimits(cfg);
+            saveConfig();
+            syncControls();
+            simulateAndRender();
+          });
+        });
 
         // Model switcher
         document.querySelectorAll('.model-btn').forEach(function (btn) {
@@ -2340,9 +2438,7 @@
           csvMenu.classList.toggle('open');
         });
         document.addEventListener('click', function (e) {
-          if (!document.getElementById('csvWrap').contains(e.target)) {
-            csvMenu.classList.remove('open');
-          }
+          if (!document.getElementById('csvWrap').contains(e.target)) csvMenu.classList.remove('open');
         });
         document.querySelectorAll('.fmt-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
@@ -2356,7 +2452,13 @@
         document.getElementById('expWeekDaily').addEventListener('click', function () { csvMenu.classList.remove('open'); exportDaily(); });
         document.getElementById('btnTableCsv').addEventListener('click', function () { exportHourly('day'); });
 
-        // Live sliders
+        // Live Sliders
+        document.getElementById('slHouseLoad').addEventListener('input', function (e) {
+          state.cfg.houseLoadKwh = parseInt(e.target.value, 10);
+          document.getElementById('valHouseLoad').textContent = state.cfg.houseLoadKwh + ' kWh';
+          saveConfig();
+          simulateAndRender();
+        });
         document.getElementById('slFoxSoc').addEventListener('input', function (e) {
           state.cfg.foxStartSoc = parseInt(e.target.value, 10);
           document.getElementById('valFoxSoc').textContent = state.cfg.foxStartSoc + ' %';
@@ -2366,12 +2468,6 @@
         document.getElementById('slEcoSoc').addEventListener('input', function (e) {
           state.cfg.ecoStartSoc = parseInt(e.target.value, 10);
           document.getElementById('valEcoSoc').textContent = state.cfg.ecoStartSoc + ' %';
-          saveConfig();
-          simulateAndRender();
-        });
-        document.getElementById('slHouseLoad').addEventListener('input', function (e) {
-          state.cfg.houseLoadKwh = parseInt(e.target.value, 10);
-          document.getElementById('valHouseLoad').textContent = state.cfg.houseLoadKwh + ' kWh';
           saveConfig();
           simulateAndRender();
         });
@@ -2412,7 +2508,6 @@
           if (e.key === 'Escape') closeSettings();
         });
 
-        // Initial load
         fetchWeather(false);
       });
     })();
